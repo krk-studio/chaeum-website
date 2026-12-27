@@ -1,6 +1,6 @@
 
 // 접수 주소: Make를 거쳐 Slack으로 도착합니다.
-const ENDPOINT='https://hook.us2.make.com/8omwxlfwuwdrenvqu3jdr7i8kyfror2l';
+const ENDPOINT='https://hook.us2.make.com/9wb2ur4hgefz9d4jti9sog7157kaown9';
 const LB={service:'서비스',format:'진행 방식',industry:'업종',size:'회사 규모',goal:'먼저 정리할 것',name:'이름',company:'브랜드, 회사',email:'이메일',website:'웹사이트',message:'내용'};
 const pack=(source,title,f)=>{const d=Object.fromEntries(new FormData(f)),x=v=>String(v).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');delete d.agree;return JSON.stringify({source,kind:f.id==='form'?'상담 신청':'문의',submittedAt:new Date().toISOString(),...d,summary:'*새 '+(f.id==='form'?'상담 신청':'문의')+'* '+[d.name,d.service,d.industry,d.company].filter(Boolean).map(x).join(' / '),text:['*'+title+'*',...Object.keys(LB).filter(k=>k in d).map(k=>'• '+LB[k]+': '+(x(d[k])||'-'))].join('\n')})};
 const $=i=>document.getElementById(i),panel=$('panel'),form=$('form'),steps=[...form.querySelectorAll('.step')];let n=0,opener=null;
