@@ -2,7 +2,7 @@
 // 접수 주소: Make를 거쳐 Slack으로 도착합니다.
 const ENDPOINT='https://hook.us2.make.com/8omwxlfwuwdrenvqu3jdr7i8kyfror2l';
 const LB={service:'서비스',format:'진행 방식',industry:'업종',size:'회사 규모',goal:'먼저 정리할 것',name:'이름',company:'브랜드, 회사',email:'이메일',website:'웹사이트',message:'내용'};
-const pack=(source,title,f)=>{const d=Object.fromEntries(new FormData(f)),x=v=>String(v).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');delete d.agree;return JSON.stringify({source,submittedAt:new Date().toISOString(),...d,text:['*'+title+'*',...Object.keys(LB).filter(k=>k in d).map(k=>'• '+LB[k]+': '+(x(d[k])||'-'))].join('\n')})};
+const pack=(source,title,f)=>{const d=Object.fromEntries(new FormData(f)),x=v=>String(v).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');delete d.agree;return JSON.stringify({source,kind:f.id==='form'?'상담 신청':'문의',submittedAt:new Date().toISOString(),...d,summary:'*새 '+(f.id==='form'?'상담 신청':'문의')+'* '+[d.name,d.service,d.industry,d.company].filter(Boolean).map(x).join(' / '),text:['*'+title+'*',...Object.keys(LB).filter(k=>k in d).map(k=>'• '+LB[k]+': '+(x(d[k])||'-'))].join('\n')})};
 const $=i=>document.getElementById(i),panel=$('panel'),form=$('form'),steps=[...form.querySelectorAll('.step')];let n=0,opener=null;
 const cur=document.querySelector('main');
 const nav=$('nav'),sc=()=>{const pl=$('pill')||$('kpill')||$('cpill');if(pl)pl.hidden=scrollY<innerHeight*.7||(pl.id==='pill'&&panel.classList.contains('open'));nav.classList.toggle('on',cur.id!=='top'||scrollY>innerHeight-90)};addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
@@ -23,6 +23,7 @@ if($('cform')){const cf=$('cform'),st=t=>$('cst').textContent=t;cf.addEventListe
  if(!v('name'))return st('이름을 적어 주세요.');if(!v('company'))return st('회사명을 적어 주세요.');if(!v('email')||!cf.elements.email.checkValidity())return st('이메일 주소를 확인해 주세요.');if(!cf.elements.agree.checked)return st('개인정보 수집에 동의해 주세요.');
  if(!ENDPOINT)return st('시안이라 아직 접수되지 않습니다. 급한 문의는 hanna@chaeum.cloud로 보내 주세요.');
  $('csub').disabled=true;st('보내는 중입니다.');try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:pack('chaeum.cloud/contact','chaeum 문의가 접수되었습니다.',cf)});if(!r.ok)throw 0;cf.reset();st('문의를 받았습니다. 적어 주신 이메일로 답장드리겠습니다.')}catch(_){st('보내지 못했습니다. 다시 누르거나 hanna@chaeum.cloud로 보내 주세요.')}$('csub').disabled=false});}
+document.querySelectorAll('button.pv').forEach(b=>b.onclick=()=>{const d=$(b.getAttribute('aria-controls'));d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);b.textContent=d.hidden?'자세히 보기':'접기';if(!d.hidden)d.scrollIntoView({block:'nearest',behavior:'smooth'})});
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),scenes=[];const live=new Set();let mx=0,my=0,raf=0;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
 const sg=(p,a,b)=>{const x=Math.min(1,Math.max(0,(p-a)/(b-a)));return x*x*(3-2*x)},fade=(e,o,y)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px)`};
