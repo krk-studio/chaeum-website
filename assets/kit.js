@@ -1,8 +1,8 @@
 //: 스크롤하면 하루씩 지나고 전략서가 채워집니다.
 const days=$('days'),ksay=$('ksay'),D=q=>days.querySelector(q),dA=q=>[...days.querySelectorAll(q)],dIn=D('.d-in'),dOut=D('.d-out'),num=D('.num'),roll=num.querySelector('span'),kdl=D('.kd'),kds=dA('.kd li'),sw=D('.sw'),sheet=D('.sheet'),srow=dA('.sheet dl div'),frs=dA('.fr span'),kbub=document.querySelector('.k-pain .bub'),kbs=[...kbub.children].map((el,i)=>({el,p:i*2.1,w:.8+i*.2,x:0,y:0}));
 [...kbub.children].forEach((e,i)=>e.style.setProperty('--i',i));
-{const h=ksay.querySelector('h2');h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' '));[...h.childNodes].forEach(c=>{if(c.nodeType!==3)return;const f=document.createElement('span');f.setAttribute('aria-hidden','true');[...c.data].forEach(x=>{const i=document.createElement('span');i.className='ch';i.textContent=x;f.append(i)});c.replaceWith(f)})}
-const chs=[...ksay.querySelectorAll('.ch')],FP=[[-.36,-.2],[.35,-.24],[-.4,.06],[.39,.04],[-.33,.3],[.34,.29],[-.2,.4],[.2,-.02]];
+{const h=ksay.querySelector('h2');h.setAttribute('aria-label',h.innerText.replace(/\s+/g,' '));[...h.childNodes].forEach(c=>{if(c.nodeType!==3)return;const f=document.createElement('span');f.setAttribute('aria-hidden','true');[...c.data].forEach(x=>{const i=document.createElement('span');i.className='kch';i.textContent=x;f.append(i)});c.replaceWith(f)})}
+const chs=[...ksay.querySelectorAll('.kch')],FP=[[-.36,-.2],[.35,-.24],[-.4,.06],[.39,.04],[-.33,.3],[.34,.29],[-.2,.4],[.2,-.02]];
 function kscene(p,t){const W=days.clientWidth,H=innerHeight,m=W<900,sW=sheet.offsetWidth,sH=sheet.offsetHeight,go=sg(p,.09,.17),end=sg(p,.86,.95),d=Math.min(6.999,Math.max(0,(p-.14)/(.72/7))),di=Math.floor(d),dq=d-di;
  const topE=m?Math.max(224,dOut.offsetHeight+108):252,bot=88,fit=(a,w)=>Math.min(1.12,(H-a-bot)/sH,w/sW),s0=fit(topE,W-40)*(m?.7:.86),s1=m?fit(238,W-40):fit(100,W*.5),s2=fit(topE,W-40);
  const S=mid(mid(s0,s1,go),s2,end),xA=W/2,xB=m?W/2:W/2+Math.min(W*.44,600)-sW*s1/2,cx=mid(mid(xA,xB,go),W/2,end),cT=a=>a+(H-a-bot)/2,cy=mid(mid(cT(topE)+(1-sg(p,0,.05))*70,cT(m?238:100),go),cT(topE),end),k=1-sg(p,.1,.84);
