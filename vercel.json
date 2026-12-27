@@ -1,11 +1,313 @@
 {
-  "version": 2,
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/academy", "destination": "/academy/index.html" },
-    { "source": "/work", "destination": "/work/index.html" },
-
-    { "source": "/promptbuilder", "destination": "/PromptBuilder/index.html" }
-  ]
+ "version": 2,
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/work",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/work.html",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/work/case-branding-template",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/work/case-branding-template.html",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/case-norituh",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/case-norituh.html",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/case-hongshinae",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/case-hongshinae.html",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/ai",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ai.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ai/service",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ai/service.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/ai/work",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/ai/work.html",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/ai/work/detail",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/ai/work/detail.html",
+   "destination": "/works",
+   "permanent": true
+  },
+  {
+   "source": "/ai/contact",
+   "destination": "/contact",
+   "permanent": true
+  },
+  {
+   "source": "/ai/contact.html",
+   "destination": "/contact",
+   "permanent": true
+  },
+  {
+   "source": "/ai/contact/contact",
+   "destination": "/contact",
+   "permanent": true
+  },
+  {
+   "source": "/ai/contact/contact.html",
+   "destination": "/contact",
+   "permanent": true
+  },
+  {
+   "source": "/ai/academy",
+   "destination": "/academy",
+   "permanent": true
+  },
+  {
+   "source": "/ai/academy.html",
+   "destination": "/academy",
+   "permanent": true
+  },
+  {
+   "source": "/ai/academy/:path*",
+   "destination": "/academy",
+   "permanent": true
+  },
+  {
+   "source": "/academy/foundation/:path*",
+   "destination": "/academy",
+   "permanent": true
+  },
+  {
+   "source": "/academy/system/:path*",
+   "destination": "/academy",
+   "permanent": true
+  },
+  {
+   "source": "/work/deokhwa",
+   "destination": "/works/deokhwa",
+   "permanent": true
+  },
+  {
+   "source": "/work/deokhwa.html",
+   "destination": "/works/deokhwa",
+   "permanent": true
+  },
+  {
+   "source": "/work/eathlibrary",
+   "destination": "/works/eathlibrary",
+   "permanent": true
+  },
+  {
+   "source": "/work/eathlibrary.html",
+   "destination": "/works/eathlibrary",
+   "permanent": true
+  },
+  {
+   "source": "/work/butterpantry",
+   "destination": "/works/butterpantry",
+   "permanent": true
+  },
+  {
+   "source": "/work/butterpantry.html",
+   "destination": "/works/butterpantry",
+   "permanent": true
+  },
+  {
+   "source": "/work/therethehouse",
+   "destination": "/works/therethehouse",
+   "permanent": true
+  },
+  {
+   "source": "/work/therethehouse.html",
+   "destination": "/works/therethehouse",
+   "permanent": true
+  },
+  {
+   "source": "/work/matchacha",
+   "destination": "/works/matchacha",
+   "permanent": true
+  },
+  {
+   "source": "/work/matchacha.html",
+   "destination": "/works/matchacha",
+   "permanent": true
+  },
+  {
+   "source": "/case-deokhwa",
+   "destination": "/works/deokhwa",
+   "permanent": true
+  },
+  {
+   "source": "/case-deokhwa.html",
+   "destination": "/works/deokhwa",
+   "permanent": true
+  },
+  {
+   "source": "/case-eathlibrary",
+   "destination": "/works/eathlibrary",
+   "permanent": true
+  },
+  {
+   "source": "/case-eathlibrary.html",
+   "destination": "/works/eathlibrary",
+   "permanent": true
+  },
+  {
+   "source": "/case-butterpantry",
+   "destination": "/works/butterpantry",
+   "permanent": true
+  },
+  {
+   "source": "/case-butterpantry.html",
+   "destination": "/works/butterpantry",
+   "permanent": true
+  },
+  {
+   "source": "/case-therethehouse",
+   "destination": "/works/therethehouse",
+   "permanent": true
+  },
+  {
+   "source": "/case-therethehouse.html",
+   "destination": "/works/therethehouse",
+   "permanent": true
+  },
+  {
+   "source": "/case-matchacha",
+   "destination": "/works/matchacha",
+   "permanent": true
+  },
+  {
+   "source": "/case-matchacha.html",
+   "destination": "/works/matchacha",
+   "permanent": true
+  },
+  {
+   "source": "/case-mium",
+   "destination": "/works/mium",
+   "permanent": true
+  },
+  {
+   "source": "/case-mium.html",
+   "destination": "/works/mium",
+   "permanent": true
+  },
+  {
+   "source": "/noa",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/noa.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/mina",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/mina.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/chaeum_survey",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/chaeum_survey.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/promptbuilder",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/promptbuilder.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/PromptBuilder",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/PromptBuilder.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/test-crm",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/test-crm.html",
+   "destination": "/",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(assets|img)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400, stale-while-revalidate=604800"
+    }
+   ]
+  }
+ ]
 }
