@@ -2,10 +2,97 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/academy", "destination": "/academy/index.html" },
-    { "source": "/work", "destination": "/work/index.html" },
-
-    { "source": "/promptbuilder", "destination": "/PromptBuilder/index.html" }
+  "redirects": [
+    {
+      "source": "/ai/contact",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/ai/contact/:path*",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/case-:slug",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/academy",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/academy/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/noa",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/mina",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/chaeum_survey",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/promptbuilder",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/PromptBuilder",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/PromptBuilder/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/test-crm",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

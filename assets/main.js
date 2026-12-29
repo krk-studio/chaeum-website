@@ -1,0 +1,121 @@
+(() => {
+  const $ = (s, e = document) => e.querySelector(s), small = matchMedia('(max-width: 899px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 상단 메뉴
+  const nav = $('#nav'), menu = $('#menu'), mb = $('#mb'), home = document.body.classList.contains('home');
+  const bar = () => nav.classList.toggle('on', !home || menu.classList.contains('open') || scrollY > innerHeight - 90);
+  const toggle = (o) => { menu.classList.toggle('open', o); mb.textContent = o ? '닫기' : '메뉴'; mb.setAttribute('aria-expanded', o); document.documentElement.style.overflow = o ? 'hidden' : ''; bar(); };
+  addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar); bar();
+  mb.addEventListener('click', () => toggle(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggle(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { toggle(false); mb.focus(); } });
+  small.addEventListener('change', () => toggle(false));
+
+  // 히어로 영상: 화면 크기에 맞는 영상 하나만 받는다
+  const v = $('#s1 video');
+  if (v) {
+    const load = () => {
+      const k = small.matches ? 'm' : 'd';
+      v.poster = '/img/home/p' + k + '.jpg'; v.src = '/img/home/v' + k + '.mp4'; v.muted = true;
+      if (calm.matches) { v.autoplay = false; v.pause(); } else { const r = v.play(); if (r) r.catch(() => {}); }
+    };
+    load(); small.addEventListener('change', load);
+    const cap = $('[data-cap]'), snd = $('[data-snd]'), orb = $('[data-orb]');
+    (function (el) {
+if (this._cap) { cancelAnimationFrame(this._cap); this._cap = 0; }
+if (!el) return;
+const L = [[0.0, 0.85, "새벽까지", 2], [0.85, 1.99, "릴스 만들었는데", 2], [1.99, 3.43, "왜 주문이 없어요?", 2], [3.43, 4.11, "사진도", 4], [4.11, 5.07, "다시 찍고요", 4], [5.07, 6.03, "유행하는 음악도", 4], [6.03, 6.67, "썼어요!", 4], [6.67, 7.94, "알아요", 3], [7.94, 9.74, "대표님 탓 아니에요", 3], [9.74, 10.7, "콘셉트 없이", 3], [10.7, 11.37, "올려서 그래요", 3], [13.4, 14.87, "콘셉트 하나로", 9], [14.87, 15.81, "크리에이티브가", 9], [15.81, 17.2, "계속 나오게 해줘요", 9]];
+const v = el.parentNode.parentNode.querySelector('video'), sm = matchMedia('(max-width: 899px)'), Ym = JSON.parse(el.getAttribute('data-cap-m')), Yd = JSON.parse(el.getAttribute('data-cap')); let last = -1;
+const f = () => { const t = v.currentTime, i = L.findIndex((c) => t >= c[0] && t < c[1]); if (i !== last) { last = i; el.textContent = i < 0 ? '' : L[i][2]; if (i >= 0) el.style.top = (sm.matches ? Ym : Yd)[L[i][3]] + '%'; } this._cap = requestAnimationFrame(f); };
+f();
+}).call({}, cap);
+    (function (b) {
+if (this._snd) { this._snd(); this._snd = null; }
+if (!b) return;
+const s = b.closest('section'), v = s.querySelector('video'), q = (n) => b.querySelector('[data-s' + n + ']'); let p = 0;
+const set = (on) => { v.muted = !on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); q('on').style.display = on ? 'inline-flex' : 'none'; q('off').style.display = on ? 'none' : 'inline-flex'; };
+const click = () => { if (v.muted) { p = 0; v.currentTime = 0; set(true); const r = v.play(); if (r) r.catch(() => { set(false); v.play().catch(() => {}); }); } else set(false); };
+const tick = () => { if (!v.muted && v.currentTime < p - 5) set(false); p = v.currentTime; };
+const io = new IntersectionObserver((e) => { if (!e[0].isIntersecting && !v.muted) set(false); }, { threshold: 0.2 });
+b.addEventListener('click', click); v.addEventListener('timeupdate', tick); io.observe(s);
+this._snd = () => { b.removeEventListener('click', click); v.removeEventListener('timeupdate', tick); io.disconnect(); };
+}).call({}, snd);
+    const blur = $('feGaussianBlur', orb), dev = () => blur.setAttribute('stdDeviation', small.matches ? 9 : 15);
+    dev(); small.addEventListener('change', dev);
+    (function (el) {
+if (this._orb) { cancelAnimationFrame(this._orb.raf); this._orb.io.disconnect(); this._orb = null; }
+if (!el) return;
+const q = (s) => [...el.querySelectorAll(s)], cs = q('[data-c]'), ls = q('[data-l]'), g = q('[data-goo]')[0], ring = q('[data-ring]')[0], bs = q('[data-b]');
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), gold = hex(cs[0].getAttribute('data-c')), col = cs.map((c) => hex(c.getAttribute('data-c')));
+const sg = (p, a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
+const mix = (a, b, k) => 'rgb(' + a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(',') + ')';
+const blob = (e, x, y, r, w, t, s, ang, st) => {
+if (r < 0.5) { e.setAttribute('d', ''); return; }
+const N = 14, P = [], ca = Math.cos(ang), sa = Math.sin(ang);
+for (let j = 0; j < N; j++) { const a = j / N * 2 * Math.PI, k = r * (1 + w * (0.5 * Math.sin(2 * a + t * 0.9 + s) + 0.34 * Math.sin(3 * a - t * 0.7 + s * 2.3) + 0.16 * Math.sin(5 * a + t * 1.1 + s * 1.7))), u = Math.cos(a) * k * (1 + st), v = Math.sin(a) * k * (1 - st * 0.7); P.push([x + u * ca - v * sa, y + u * sa + v * ca]); }
+let d = 'M' + P[0].map((v) => v.toFixed(1)).join(' ');
+for (let j = 0; j < N; j++) { const a = P[(j + N - 1) % N], b = P[j], c = P[(j + 1) % N], f = P[(j + 2) % N]; d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (f[0] - b[0]) / 6, c[1] - (f[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(' '); }
+e.setAttribute('d', d + 'Z');
+};
+const draw = (p, t) => {
+const W = el.clientWidth, H = el.clientHeight, m = W < 900, X = W / 2, Y = H / 2, n = cs.length - 1;
+const S = m ? [[-112, -128, 50], [104, -150, 42], [-100, 44, 42], [116, 4, 46], [-40, 158, 46], [96, 146, 42]] : [[-440, -96, 92], [-210, 132, 76], [-150, -160, 70], [180, 128, 84], [236, -136, 74], [462, 28, 88]];
+const L = m ? [[-104, 128, 50], [-47, 126, 39], [14, 116, 47], [74, 142, 41], [127, 122, 49], [194, 116, 41]] : [[-108, 184, 82], [-42, 218, 62], [12, 256, 86], [66, 186, 62], [140, 232, 84], [196, 228, 64]];
+const C = m ? 66 : 112, sway = 0.07 * Math.sin(t * 0.45);
+const back = sg(p, 0.9, 1), core = sg(p, 0.3, 0.4) * (1 - sg(p, 0.89, 0.95)), pulse = 1 + 0.03 * Math.sin(t * 1.3);
+for (let i = 1; i <= n; i++) {
+const k = i - 1, a = L[k][0] * Math.PI / 180 + sway + 0.06 * Math.sin(t * 0.6 + k * 1.9), R = L[k][2] * (1 + 0.05 * Math.sin(t * 1.1 + k * 2.6)), into = sg(p, 0.24 + k * 0.012, 0.36 + k * 0.012), out = sg(p, 0.47 + k * 0.012, 0.6 + k * 0.012);
+const fx = Math.sin(t * 0.8 + k * 2.1) * (m ? 5 : 13), fy = Math.cos(t * 0.7 + k * 1.7) * (m ? 6 : 13);
+const br = L[k][1] * (1 + 0.06 * Math.sin(t * (0.8 + k * 0.07) + k * 2.2)), sx = S[k][0] + fx, sy = S[k][1] + fy;
+let x = sx * (1 - into) + Math.cos(a) * br * out, y = sy * (1 - into) + Math.sin(a) * br * out, r = S[k][2] * (1 - into) + R * (0.6 + 0.4 * out) * into, c = into;
+x += (sx - x) * back; y += (sy - y) * back; r += (S[k][2] - r) * back; c *= 1 - back;
+const live = c * out, dir = Math.atan2(y, x);
+blob(cs[i], X + x, Y + y, r, 0.05 + 0.09 * live, t, k * 1.7, dir, 0.1 * live); cs[i].setAttribute('fill', mix(col[i], gold, c));
+const h = Math.hypot(x, y) || 1, md = (C + h - r) / 2 / h;
+blob(bs[k], X + x * md, Y + y * md, (m ? 21 : 37) * (1 + 0.14 * Math.sin(t * 0.9 + k * 1.4)) * sg(out, 0.3, 1) * (1 - sg(back, 0, 0.35)), 0.1, t, k * 2.9, dir, 0.5);
+ls[i].style.transform = 'translate(' + (X + x) + 'px,' + (Y + y) + 'px) translate(-50%,-50%)'; ls[i].style.opacity = Math.max(1 - sg(into, 0.25, 0.7), sg(out, 0.55, 0.95));
+}
+blob(cs[0], X, Y, C * core * pulse, 0.12, t, 4.2, 0.2 * Math.sin(t * 0.3), 0.06);
+ls[0].style.transform = 'translate(' + X + 'px,' + Y + 'px) translate(-50%,-50%)'; ls[0].style.opacity = sg(core, 0.6, 1);
+ring.style.opacity = core;
+g.setAttribute('filter', p > 0.22 && p < 0.985 ? 'url(#goo)' : 'none');
+};
+const K = [[0, 0], [0.9, 0.24], [2.6, 0.43], [4.7, 0.66], [9.4, 0.9], [10.7, 1]], D = 10.7, at = (s) => { let i = 1; while (i < K.length - 1 && s > K[i][0]) i++; const a = K[i - 1], b = K[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); }, o = { raf: 0, t: 0, last: 0, on: false, io: null }; this._orb = o; el.__draw = draw;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick = (n) => { if (o.last) o.t += Math.min(0.05, (n - o.last) / 1000); o.last = n; draw(at(o.t % D), o.t); if (o.on) o.raf = requestAnimationFrame(tick); };
+o.io = new IntersectionObserver((e) => { const h = e[e.length - 1], v = h.isIntersecting && (o.on || h.intersectionRatio >= 0.3); if (still || v === o.on) return; o.on = v; o.last = 0; if (v) o.raf = requestAnimationFrame(tick); else cancelAnimationFrame(o.raf); }, { threshold: [0, 0.3] });
+draw(still ? 0.75 : 0, 0); o.io.observe(el);
+}).call({}, orb);
+    addEventListener('resize', () => { if (calm.matches && orb.__draw) orb.__draw(0.75, 0); });
+  }
+
+  // 문의 접수: Make를 거쳐 노션과 Slack으로 도착한다
+  const cf = $('#cform');
+  if (cf) {
+    const ENDPOINT = 'https://hook.us2.make.com/9wb2ur4hgefz9d4jti9sog7157kaown9';
+    const LB = { name: '이름', company: '브랜드, 회사', email: '이메일', website: '웹사이트', message: '내용' };
+    const st = $('#cst'), sub = $('#csub'), val = (n) => cf.elements[n].value.trim();
+    const esc = (x) => String(x).trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const say = (t, n) => { st.textContent = t; if (n) cf.elements[n].focus(); };
+    cf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!val('name')) return say('이름을 적어 주세요.', 'name');
+      if (!val('company')) return say('회사명을 적어 주세요.', 'company');
+      if (!val('email') || !cf.elements.email.checkValidity()) return say('이메일 주소를 확인해 주세요.', 'email');
+      if (!cf.elements.agree.checked) return say('개인정보 수집에 동의해 주세요.', 'agree');
+      const d = Object.fromEntries(new FormData(cf)); delete d.agree;
+      const body = JSON.stringify({ source: 'chaeum.cloud/contact', kind: '문의', submittedAt: new Date().toISOString(), ...d,
+        summary: '*새 문의* ' + [d.name, d.company].filter(Boolean).map(esc).join(' / '),
+        text: ['*chaeum 문의가 접수되었습니다.*', ...Object.keys(LB).map((k) => '• ' + LB[k] + ': ' + (esc(d[k] || '') || '-'))].join('\n') });
+      sub.disabled = true; say('보내는 중입니다.');
+      try {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+        if (!r.ok) throw 0;
+        cf.reset(); say('문의를 받았습니다. 적어 주신 이메일로 답장드리겠습니다.');
+      } catch (_) { say('보내지 못했습니다. 다시 누르거나 hanna@chaeum.cloud로 보내 주세요.'); }
+      sub.disabled = false;
+    });
+    const pv = $('.pv', cf), box = $('#pvc');
+    pv.addEventListener('click', () => { box.hidden = !box.hidden; pv.setAttribute('aria-expanded', !box.hidden); pv.textContent = box.hidden ? '자세히 보기' : '접기'; });
+  }
+})();

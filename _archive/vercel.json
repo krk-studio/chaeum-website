@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/academy", "destination": "/academy/index.html" },
+    { "source": "/work", "destination": "/work/index.html" },
+
+    { "source": "/promptbuilder", "destination": "/PromptBuilder/index.html" }
+  ]
+}
