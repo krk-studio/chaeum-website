@@ -96,6 +96,7 @@
     footer{padding:2.5rem 1.5rem;}
   }
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body>
 
@@ -223,10 +224,13 @@
   </div>
 </div>
 
-<footer>
-  <a href="https://chaeum.cloud" class="footer-logo">CHAEUM</a>
-  <span class="footer-right">© 2025 CHAEUM. chaeum.cloud</span>
-</footer>
+<div class="chf paper" role="contentinfo">
+  <p class="chf-w" aria-label="chaeum">chaeum</p>
+  <div class="chf-r"><button type="button" id="chfCompany" aria-expanded="false" aria-controls="chfInfo">Company</button><div class="chf-l"><a href="https://www.instagram.com/chaeum.kr" target="_blank" rel="noopener">Instagram</a><a href="mailto:hanna@chaeum.cloud">hanna@chaeum.cloud</a></div></div>
+  <div class="chf-i" id="chfInfo" hidden><b><span>CHAEUM KOREA</span><span>대표 오한나</span><span>사업자등록번호 574-88-03146</span></b><b><span>통신판매업 신고 제 2025-서울성동-0260호</span><span>서울특별시 성동구 서울숲4길 9, 103호</span></b><b><span><a href="tel:010-5165-9193">010-5165-9193</a></span><span><a href="mailto:hanna@chaeum.cloud">hanna@chaeum.cloud</a></span><span>호스팅 Vercel Inc.</span><span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5748803146" target="_blank" rel="noopener">사업자정보 확인</a></span></b></div>
+  <div class="chf-g"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="/refund">환불 기준</a></div>
+</div>
+<script src="/assets/site-footer.js"></script>
 
 <script>
   const slidesEl=document.getElementById('slides');

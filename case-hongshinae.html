@@ -91,6 +91,7 @@
         @media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; gap: 40px; } .strategy-grid, .results-grid { grid-template-columns: 1fr; } }
         @media (max-width: 768px) { header { padding: 20px 24px; } .header-wrapper { flex-direction: column; gap: 16px; } .nav-menu { flex-wrap: wrap; justify-content: center; gap: 20px; } .breadcrumb, .hero, .section, .cta-section { padding-left: 24px; padding-right: 24px; } .hero-title { font-size: 38px; } .section-inner { grid-template-columns: 1fr; gap: 32px; } .slideshow-wrapper { height: 300px; } .footer-content { grid-template-columns: 1fr 1fr; } }
     </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
 </head>
 <body>
     <header>
@@ -271,15 +272,13 @@
     <a href="./portfolio.html" class="btn-secondary-link">다른 사례 보기 →</a>
 </section>
 
-<footer>
-    <div class="footer-content">
-        <div class="footer-column"><h3>Services</h3><ul><li><a href="./services.html">Self-OS</a></li><li><a href="./services.html">Architecture</a></li><li><a href="./services.html">Engineering</a></li><li><a href="./services.html">Management</a></li></ul></div>
-        <div class="footer-column"><h3>Company</h3><ul><li><a href="./about.html">About CHAEUM</a></li><li><a href="./insights/index.html">Insights</a></li><li><a href="./portfolio.html">Case Studies</a></li></ul></div>
-        <div class="footer-column"><h3>Contact</h3><ul><li><a href="mailto:contact@chaeum.cloud">contact@chaeum.cloud</a></li><li><a href="./diagnosis-talk.html">AI 진단 받기</a></li><li><a href="https://cal.com/chaeum">상담 예약</a></li></ul></div>
-        <div class="footer-column"><h3>Location</h3><ul><li>Seoul, Korea</li><li>Seongdong-gu</li></ul></div>
-    </div>
-    <div class="footer-bottom"><span class="footer-logo">CHAEUM</span><span>&copy; 2026 CHAEUM. All rights reserved.</span></div>
-</footer>
+<div class="chf dark" role="contentinfo">
+  <p class="chf-w" aria-label="chaeum">chaeum</p>
+  <div class="chf-r"><button type="button" id="chfCompany" aria-expanded="false" aria-controls="chfInfo">Company</button><div class="chf-l"><a href="https://www.instagram.com/chaeum.kr" target="_blank" rel="noopener">Instagram</a><a href="mailto:hanna@chaeum.cloud">hanna@chaeum.cloud</a></div></div>
+  <div class="chf-i" id="chfInfo" hidden><b><span>CHAEUM KOREA</span><span>대표 오한나</span><span>사업자등록번호 574-88-03146</span></b><b><span>통신판매업 신고 제 2025-서울성동-0260호</span><span>서울특별시 성동구 서울숲4길 9, 103호</span></b><b><span><a href="tel:010-5165-9193">010-5165-9193</a></span><span><a href="mailto:hanna@chaeum.cloud">hanna@chaeum.cloud</a></span><span>호스팅 Vercel Inc.</span><span><a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5748803146" target="_blank" rel="noopener">사업자정보 확인</a></span></b></div>
+  <div class="chf-g"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="/refund">환불 기준</a></div>
+</div>
+<script src="/assets/site-footer.js"></script>
 
 <script>
     const slides = document.getElementById('slides');
