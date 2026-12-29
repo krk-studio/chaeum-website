@@ -23,3 +23,8 @@ a{color:inherit}
 .lgl td:first-child{min-width:104px}
 .lgl mark{background:#FFF0A8;color:inherit;padding:1px 5px}
 @media(max-width:900px){.lgl{padding:120px 24px 88px}}
+.lgl h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.lgl .gh{margin:88px 0 0;scroll-margin-top:96px;font-size:clamp(26px,3.4vw,34px);font-weight:500;letter-spacing:-.04em;line-height:1.3}
+.lgl .gs{margin-top:6px;font-size:15px;color:var(--sub)}
+.lgl .gh+section,.lgl .gs+section{margin-top:24px}
+.lgl .gh~section{padding-top:24px}.lgl .gh~section+section{margin-top:36px}
