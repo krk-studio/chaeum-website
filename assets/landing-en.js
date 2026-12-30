@@ -79,7 +79,7 @@ let d = 'M' + P[0].map((v) => v.toFixed(1)).join(' ');
 for (let j = 0; j < N; j++) { const a = P[(j + N - 1) % N], b = P[j], c = P[(j + 1) % N], f = P[(j + 2) % N]; d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (f[0] - b[0]) / 6, c[1] - (f[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(' '); }
 e.setAttribute('d', d + 'Z');
 };
-const PL = ['#FAF9F1', '#DBE1B9', '#F4F4E6', '#CBD3A6'].map(hex), NS = 'http://www.w3.org/2000/svg', sv = g.ownerSVGElement, uid = 'pl' + (window._pl = (window._pl || 0) + 1);
+const PL = ['#4B4545', '#4B4545', '#4B4545', '#4B4545'].map(hex), NS = 'http://www.w3.org/2000/svg', sv = g.ownerSVGElement, uid = 'pl' + (window._pl = (window._pl || 0) + 1);
 const gr = cs.map((c, i) => { const e = document.createElementNS(NS, 'linearGradient'); e.id = uid + i; e.setAttribute('gradientUnits', 'userSpaceOnUse'); PL.forEach((v, j) => { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', [0, .42, .58, 1][j]); st.setAttribute('stop-color', 'rgb(' + v.join(',') + ')'); e.append(st); }); sv.append(e); c.setAttribute('fill', 'url(#' + e.id + ')'); return e; });
 bs.forEach((e) => e.setAttribute('fill', 'url(#' + uid + '0)'));
 const lay = (e, x, y, w) => { e.setAttribute('x1', x - w); e.setAttribute('y1', y - w); e.setAttribute('x2', x + w); e.setAttribute('y2', y + w); };
@@ -120,7 +120,7 @@ blob(e, x, y, R, 0.08, t, j * 2 + n, Math.atan2(vy, vx), 0.16);
 const k = sg(p, s0 + 0.018, s0 + 0.044), far = Math.hypot(Math.max(lx - b[0], b[0] + b[2] - lx), b[3]) * 1.12;
 rs[j].setAttribute('x', b[0]); rs[j].setAttribute('y', b[1]); rs[j].setAttribute('width', b[2]); rs[j].setAttribute('height', b[3]); rs[j].setAttribute('rx', m ? 16 : 28);
 blob(fs[j], lx, ly, far * k, 0.2 * (1 - 0.7 * k), t * 1.6, j * 2.4, 1.2, 0.12 * (1 - k)); fs[j].style.opacity = fade;
-
+cards[j].firstElementChild.style.color = mix([62, 54, 51], [255, 255, 255], sg(k, 0.12, 0.4) * fade);
 });
 g.setAttribute('filter', 'url(#goo3)');
 };
