@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html data-t="a" lang="ko">
 <head>
 <meta charset="utf-8">
 <title>왜 주문은 그대로일까요? 내 브랜드 진단표 | chaeum 아카데미</title>
@@ -133,6 +133,32 @@ header{height:72px;display:flex;align-items:center;justify-content:center}header
 </style>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/academy-bar.css">
+<style>
+html[data-t] .dark{position:relative;isolation:isolate;overflow:hidden;background-image:none}
+html[data-t=a] .dark::before{content:"";position:absolute;inset:-12%;z-index:-1;background:var(--blur) center/cover;animation:tone 24s ease-in-out infinite alternate}
+@keyframes tone{to{transform:scale(1.18) translate(3%,-3%) rotate(3deg)}}
+html[data-t] :focus-visible{outline-color:var(--ink)}
+html[data-t] .area input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 9.3 3 3L13.5 6'/%3E%3C/svg%3E")}
+html[data-t] :is(.tag,.area legend i,.steps i,.plan i,.pill b){color:#fff}
+html[data-t] :is(.area label:has(:checked),.write+.area label:has(:checked)){background:var(--soft)}
+html[data-t] .pill.on{background:var(--deep);color:#fff}html[data-t] .pill.on b{color:#fff}html[data-t] .pill span{border-color:rgba(255,255,255,.35)}
+html[data-t] .cmp span{background:#fff;border:1px solid var(--line)}html[data-t] .cmp .hl span{background:var(--deep);border-color:var(--deep);color:#fff}
+html[data-t] svg:is(.chart,.pic) [stroke="#F0CE93"],html[data-t] svg:is(.chart,.pic) [stroke="#E6BE7A"]{stroke:var(--up)}html[data-t] svg:is(.chart,.pic) [fill="#F0CE93"]{fill:var(--up)}html[data-t] svg:is(.chart,.pic) stop{stop-color:var(--up)}
+html[data-t] .pic .ln{stroke:var(--up)}html[data-t] .pic .gw{stroke:var(--up);opacity:.2}
+html[data-t] .tally i{background:var(--line)}
+html[data-t=a] .dark{color:var(--ink)}html[data-t=a] .dark mark{color:inherit}
+html[data-t=a] .dark :is(.lead,.src,small){color:#4F4D4F}
+html[data-t=a] .dark .tag{background:rgba(255,255,255,.62);color:var(--ink);border:1px solid rgba(255,255,255,.9)}
+html[data-t=a] .dark .glass{background:var(--deep);border-color:var(--deep);color:#fff}
+html[data-t=a] .dark .b{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.95)}html[data-t=a] .dark .b.r{background:var(--deep);border-color:var(--deep);color:#fff}
+html[data-t=a] .dark .three li{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.95)}
+html[data-t=a] .meta li{color:var(--ink);background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.95)}
+html[data-t=a] .end .btn{background:var(--deep);border-color:var(--deep);color:#fff}
+html[data-t=a] svg:is(.chart,.pic) [stroke="#fff"]{stroke:var(--ink)}html[data-t=a] svg:is(.chart,.pic) [fill="#fff"]{fill:var(--ink)}
+html[data-t=a] .dark .br svg [stroke]{stroke:currentColor}
+html[data-t=a] #nav{color:#4B4545!important;background:rgba(255,255,255,.55)!important;border-color:rgba(75,69,69,.1)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-t=a]{--ink:#3F4346;--deep:#33393D;--sub:#5F6568;--line:#D6E6EF;--cream:#F3F9FD;--mark:#C3E3F6;--soft:#E5F3FB;--gold:#D6ECF9;--up:#2E86B5;--blur:url(/img/academy/tone-sky.jpg)}
+</style>
 </head>
 <body>
 <nav id="nav"><div class="cat"><div class="dd"><a href="/#pick">서비스</a><div class="sub"><a href="/creative-kit">Creative Kit <em>준비 중</em></a><a href="/diagnosis">브랜드 진단</a><a href="/consulting">전략 컨설팅</a></div></div><a aria-current="page" href="/academy">아카데미</a></div><a class="lg" href="/" aria-label="chaeum 홈"><svg class="logo" viewBox="0 0 761 128" role="img" aria-label="chaeum" xmlns="http://www.w3.org/2000/svg">
@@ -272,7 +298,7 @@ header{height:72px;display:flex;align-items:center;justify-content:center}header
 </div>
 <a id="bk" href="/academy" aria-label="아카데미로 돌아가기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
 <script src="/assets/site-footer.js"></script>
-<script src="/assets/academy-bar.js"></script>
+<script src="/assets/site-nav.js"></script>
 <script>{let h="";try{h=sessionStorage.acFrom}catch{}if(h)document.getElementById("bk").href=h}</script>
 <script>
 {
