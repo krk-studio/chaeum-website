@@ -60,7 +60,7 @@
     },
     {
       "source": "/noa",
-      "destination": "/",
+      "destination": "/link",
       "permanent": false
     },
     {
