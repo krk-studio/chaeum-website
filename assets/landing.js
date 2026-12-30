@@ -147,6 +147,9 @@ const iv = setInterval(tick, 1000); tick(); first = false;
   if ($('[data-flow]')) { const f = $('[data-flow]'); flow.call({}, f); }
   if ($('[data-orbc]')) { const f = $('[data-orbc]'), s = matchMedia('(max-width: 899px)'), b = $('feGaussianBlur', f), d = () => b.setAttribute('stdDeviation', s.matches ? 9 : 15); d(); s.addEventListener('change', d); orbc.call({}, f); }
 
+  // 따라다니는 막대: 구간 끝에 걸려 밀려 올라가기 전에 먼저 사라진다
+  $$('[data-stick]').forEach((b) => { const z = b.parentElement, f = () => b.classList.toggle('off', z.getBoundingClientRect().bottom < innerHeight + 60); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); });
+
   // 진단: 고른 시간을 신청 페이지로 넘긴다
   const buy = $('a[href^="/contact?about=diagnosis"]');
   if (buy) $$('[data-op]').forEach((b, i) => b.addEventListener('click', () => { buy.href = '/contact?about=diagnosis-' + (i ? 60 : 30); }));
