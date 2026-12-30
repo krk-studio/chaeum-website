@@ -1,0 +1,16 @@
+/* 컨설팅 "제품 사진 한 장으로": 제각각이던 화면이 콘셉트 하나로 맞춰지는 움직임. one.py가 넣는다 */
+[data-one] [data-ok] img{transition:filter .42s ease,transform .9s cubic-bezier(.22,.8,.3,1)}
+[data-one].rd [data-ok] img:not(.ok){filter:var(--f);transform:var(--m)}
+[data-one] [data-ol]{transition:opacity .22s,translate .35s cubic-bezier(.22,.8,.3,1)}
+[data-one] [data-ol].out{opacity:0;translate:0 8px}
+[data-one] [data-ow]>span{transition:opacity .35s,scale .45s cubic-bezier(.3,1.6,.5,1)}
+[data-one].rd [data-ow]>span:not(.ok){opacity:.16;scale:.55;filter:grayscale(1)}
+[data-one].rd:not(.go)>svg [data-mo]{opacity:0}
+[data-one] .oc-c{opacity:0}
+.one-p{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .3s}
+.one-p.on{opacity:1}
+.one-p svg{display:block;width:26px;height:26px;filter:drop-shadow(0 3px 6px rgba(20,12,6,.4));transition:scale .14s;transform-origin:4px 3px}
+.one-p.dn svg{scale:.8}
+.one-p b{position:absolute;left:20px;top:23px;padding:5px 12px 6px;border-radius:4px 14px 14px 14px;background:#E6BE7A;color:#2B2117;font-size:14px;font-weight:600;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 16px rgba(20,12,6,.32)}
+.one-r{position:absolute;left:-20px;top:-20px;width:44px;height:44px;border-radius:50%;border:2px solid #E6BE7A;opacity:0}
+@media(max-width:899px){.one-p svg,.one-p b{display:none}.one-p::before{content:"";position:absolute;left:-15px;top:-15px;width:34px;height:34px;border-radius:50%;background:rgba(230,190,122,.55);box-shadow:0 0 0 2px #E6BE7A,0 6px 16px rgba(20,12,6,.3);transition:scale .14s}.one-p.dn::before{scale:.72}}
