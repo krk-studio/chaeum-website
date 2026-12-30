@@ -82,8 +82,9 @@ e.setAttribute('d', d + 'Z');
 const PL = ['#F8F5F2', '#D6CCC5', '#F3EEEA', '#C9BEB7'].map(hex), NS = 'http://www.w3.org/2000/svg', sv = g.ownerSVGElement, uid = 'pl' + (window._pl = (window._pl || 0) + 1);
 const gr = cs.map((c, i) => { const e = document.createElementNS(NS, 'linearGradient'); e.id = uid + i; e.setAttribute('gradientUnits', 'userSpaceOnUse'); PL.forEach((v, j) => { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', [0, .42, .58, 1][j]); st.setAttribute('stop-color', 'rgb(' + v.join(',') + ')'); e.append(st); }); sv.append(e); c.setAttribute('fill', 'url(#' + e.id + ')'); return e; });
 bs.forEach((e) => e.setAttribute('fill', 'url(#' + uid + '0)'));
-const shine = (X, Y, m) => gr.forEach((e) => { const w = m ? 130 : 230; e.setAttribute('x1', X - w); e.setAttribute('y1', Y - w); e.setAttribute('x2', X + w); e.setAttribute('y2', Y + w); });
-const paint = (i, c) => PL.forEach((v, j) => gr[i].children[j].setAttribute('stop-color', mix(col[i], v, c)));
+const lay = (e, x, y, w) => { e.setAttribute('x1', x - w); e.setAttribute('y1', y - w); e.setAttribute('x2', x + w); e.setAttribute('y2', y + w); };
+const shine = (X, Y, m) => { shine.at = [X, Y, m ? 130 : 230]; lay(gr[0], ...shine.at); };
+const paint = (i, c, x, y, r) => { const [X, Y, w] = shine.at, k = (a, b) => a + (b - a) * c; lay(gr[i], k(x, X), k(y, Y), k(r * .8, w)); };
 const draw = (p, t) => {
 const W = el.clientWidth, H = el.clientHeight, m = W < 900, X = W / 2, Y = Number(m ? el.dataset.ym : el.dataset.y), pos = [], n = cs.length - 1; shine(X, Y, m);
 const S = m ? [[-112, -128, 50], [104, -150, 42], [-100, 44, 42], [116, 4, 46], [-40, 158, 46], [96, 146, 42]] : [[-440, -96, 92], [-210, 132, 76], [-150, -160, 70], [180, 128, 84], [236, -136, 74], [462, 28, 88]];
@@ -97,7 +98,7 @@ const br = L[k][1] * (1 + 0.06 * Math.sin(t * (0.8 + k * 0.07) + k * 2.2)), sx =
 let x = sx * (1 - into) + Math.cos(a) * br * out, y = sy * (1 - into) + Math.sin(a) * br * out, r = S[k][2] * (1 - into) + R * (0.6 + 0.4 * out) * into, c = into;
 x += (sx - x) * back; y += (sy - y) * back; r += (S[k][2] - r) * back; c *= 1 - back;
 const live = c * out, dir = Math.atan2(y, x);
-blob(cs[i], X + x, Y + y, r, 0.05 + 0.09 * live, t, k * 1.7, dir, 0.1 * live); paint(i, c);
+blob(cs[i], X + x, Y + y, r, 0.05 + 0.09 * live, t, k * 1.7, dir, 0.1 * live); paint(i, c, X + x, Y + y, r);
 pos[i] = [X + x, Y + y, r];
 const h = Math.hypot(x, y) || 1, md = (C + h - r) / 2 / h;
 blob(bs[k], X + x * md, Y + y * md, (m ? 21 : 37) * (1 + 0.14 * Math.sin(t * 0.9 + k * 1.4)) * sg(out, 0.3, 1) * (1 - sg(back, 0, 0.35)), 0.1, t, k * 2.9, dir, 0.5);
