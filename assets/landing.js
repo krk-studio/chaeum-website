@@ -204,3 +204,19 @@ const iv = setInterval(tick, 1000); tick(); first = false;
     b.disabled = false;
   });
 })();
+// 유리 말풍선: 이음새가 보이지 않게 실제 크기에 맞춘 한 장으로 그린다
+(() => {
+  const L = document.querySelectorAll('.l104,.l248,.l261,.l368'); let n = 0;
+  const stops = (a, b) => `<stop offset="0" stop-color="#fff" stop-opacity="${a}"/><stop offset=".42" stop-color="#fff" stop-opacity="${b}"/><stop offset="1" stop-color="#fff" stop-opacity="${b}"/>`;
+  L.forEach((el) => {
+    const id = 'gl' + n++; let key = '';
+    const draw = () => {
+      const c = getComputedStyle(el), R = +c.getPropertyValue('--r'), t = +c.getPropertyValue('--t'), W = parseFloat(c.width), H = parseFloat(c.height), k = [R, t, W, H].join();
+      if (!R || !W || !H || k === key) return; key = k;
+      const a = .5, r = R - a, d = `M${t + a} ${R}A${r} ${r} 0 0 1 ${t + R} ${a}H${W - R}A${r} ${r} 0 0 1 ${W - a} ${R}V${H - R}A${r} ${r} 0 0 1 ${W - R} ${H - a}H1C${t * .66} ${H - R * .14} ${t + a} ${H - R * .5} ${t + a} ${H - R}Z`;
+      el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:0;top:0;display:block;overflow:visible"><defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1">${stops(.27, .14)}</linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1">${stops(.66, .3)}</linearGradient></defs><path d="${d}" fill="#2B2117" fill-opacity=".3"/><path d="${d}" fill="url(#${id}f)" stroke="url(#${id}s)"/></svg>`;
+    };
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(el); else addEventListener('resize', draw);
+  });
+})();
