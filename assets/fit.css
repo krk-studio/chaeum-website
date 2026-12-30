@@ -98,7 +98,7 @@
 /* 스크롤에 맞춰 움직이는 구간: 타이틀과 그림이 한 화면에 들어오고, 위아래는 넉넉히 비워 앞뒤 구간과 겹쳐 보이지 않게 한다 */
 .home #why{padding-top:180px}.home #why h2{font-size:46px}.home #why h2+p{margin-top:16px}.home #why [data-orb]{margin-top:0;height:584px}.home #why [data-orb]>*{font-size:20px}.home #why [data-orb]>.h31{font-size:32px}.home #why h3{margin-top:180px}
 .p-diagnosis #why{padding-top:180px;padding-bottom:180px}
-.p-consulting #points{padding-top:180px}.p-consulting #points h2{font-size:46px}.p-consulting #points [data-orbc]{height:590px;margin-top:20px}.p-consulting #points ul:has(>[data-step]){margin-top:300px}
+.p-consulting #points{padding-top:180px}.p-consulting #points h2{font-size:46px}.p-consulting #points [data-orbc]{height:590px;margin-top:8px}.p-consulting #points ul:has(>[data-step]){margin-top:300px}
 .home #issue{min-height:min(940px,calc(100svh / var(--z)));display:flex;flex-direction:column;justify-content:center}
 
 /* 키트 고민 카드: 형태는 그대로, 글자 크기와 자간만 */
