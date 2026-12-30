@@ -79,7 +79,7 @@ let d = 'M' + P[0].map((v) => v.toFixed(1)).join(' ');
 for (let j = 0; j < N; j++) { const a = P[(j + N - 1) % N], b = P[j], c = P[(j + 1) % N], f = P[(j + 2) % N]; d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (f[0] - b[0]) / 6, c[1] - (f[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(' '); }
 e.setAttribute('d', d + 'Z');
 };
-const PL = ['#EAF6FC', '#9FD0EA', '#DDF0F9', '#86BEDF'].map(hex), NS = 'http://www.w3.org/2000/svg', sv = g.ownerSVGElement, uid = 'pl' + (window._pl = (window._pl || 0) + 1);
+const PL = ['#F6FCE2', '#D3EB92', '#EDF8CB', '#C2DF78'].map(hex), NS = 'http://www.w3.org/2000/svg', sv = g.ownerSVGElement, uid = 'pl' + (window._pl = (window._pl || 0) + 1);
 const gr = cs.map((c, i) => { const e = document.createElementNS(NS, 'linearGradient'); e.id = uid + i; e.setAttribute('gradientUnits', 'userSpaceOnUse'); PL.forEach((v, j) => { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', [0, .42, .58, 1][j]); st.setAttribute('stop-color', 'rgb(' + v.join(',') + ')'); e.append(st); }); sv.append(e); c.setAttribute('fill', 'url(#' + e.id + ')'); return e; });
 bs.forEach((e) => e.setAttribute('fill', 'url(#' + uid + '0)'));
 const lay = (e, x, y, w) => { e.setAttribute('x1', x - w); e.setAttribute('y1', y - w); e.setAttribute('x2', x + w); e.setAttribute('y2', y + w); };
