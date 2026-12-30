@@ -1,0 +1,7 @@
+/* KO / EN 선택 */
+.lang{display:inline-flex;align-items:center;gap:6px;font-size:13px;letter-spacing:0;white-space:nowrap}
+#nav .lang a,.lang a{min-width:28px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;opacity:.6;text-decoration:none}
+#nav .lang a[aria-current],.lang a[aria-current]{opacity:1;text-decoration:none}
+.lang i{font-style:normal;opacity:.4}
+@media(max-width:899px){#nav .rt{align-items:center;gap:12px}}
+header>.lang{position:absolute;z-index:2;right:16px;top:10px;color:#fff}

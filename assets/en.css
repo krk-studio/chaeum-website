@@ -1,0 +1,7 @@
+/* 영문: 낱말 중간에서 끊지 않고, 한글용 좁은 자간을 푼다 */
+body{word-break:normal;overflow-wrap:break-word}
+.chf-n{margin-top:12px;font-size:13px;line-height:1.6;color:inherit;opacity:.8}
+.enc{justify-content:center}
+.enc a{width:min(100%,320px)}
+@media(max-width:899px){.h18{font-size:min(8.6vw,36px)}}
+@media(max-width:899px){.l95{height:auto}}

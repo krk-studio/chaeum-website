@@ -1,0 +1,116 @@
+/* 화면 크기에 맞추기. fit.py가 만든 파일 */
+:root{--zw:1;--zh:.72}
+@media(min-width:900px){:root{--zw:0.7031}}
+@media(min-width:920px){:root{--zw:0.7188}}
+@media(min-width:940px){:root{--zw:0.7344}}
+@media(min-width:960px){:root{--zw:0.7500}}
+@media(min-width:980px){:root{--zw:0.7656}}
+@media(min-width:1000px){:root{--zw:0.7812}}
+@media(min-width:1020px){:root{--zw:0.7969}}
+@media(min-width:1040px){:root{--zw:0.8125}}
+@media(min-width:1060px){:root{--zw:0.8281}}
+@media(min-width:1080px){:root{--zw:0.8438}}
+@media(min-width:1100px){:root{--zw:0.8594}}
+@media(min-width:1120px){:root{--zw:0.8750}}
+@media(min-width:1140px){:root{--zw:0.8906}}
+@media(min-width:1160px){:root{--zw:0.9062}}
+@media(min-width:1180px){:root{--zw:0.9219}}
+@media(min-width:1200px){:root{--zw:0.9375}}
+@media(min-width:1220px){:root{--zw:0.9531}}
+@media(min-width:1240px){:root{--zw:0.9688}}
+@media(min-width:1260px){:root{--zw:0.9844}}
+@media(min-width:1280px){:root{--zw:1.0000}}
+@media(min-width:1300px){:root{--zw:1.0156}}
+@media(min-width:1320px){:root{--zw:1.0312}}
+@media(min-width:1340px){:root{--zw:1.0469}}
+@media(min-width:1360px){:root{--zw:1.0625}}
+@media(min-width:1380px){:root{--zw:1.0781}}
+@media(min-width:1400px){:root{--zw:1.0938}}
+@media(min-width:1420px){:root{--zw:1.1094}}
+@media(min-width:1440px){:root{--zw:1.1250}}
+@media(min-width:1460px){:root{--zw:1.1406}}
+@media(min-width:1480px){:root{--zw:1.1562}}
+@media(min-width:1500px){:root{--zw:1.1719}}
+@media(min-width:1520px){:root{--zw:1.1875}}
+@media(min-width:1540px){:root{--zw:1.2031}}
+@media(min-width:1560px){:root{--zw:1.2188}}
+@media(min-width:1580px){:root{--zw:1.2344}}
+@media(min-width:1600px){:root{--zw:1.2500}}
+@media(min-width:900px) and (min-height:620px){:root{--zh:0.7209}}
+@media(min-width:900px) and (min-height:630px){:root{--zh:0.7326}}
+@media(min-width:900px) and (min-height:640px){:root{--zh:0.7442}}
+@media(min-width:900px) and (min-height:650px){:root{--zh:0.7558}}
+@media(min-width:900px) and (min-height:660px){:root{--zh:0.7674}}
+@media(min-width:900px) and (min-height:670px){:root{--zh:0.7791}}
+@media(min-width:900px) and (min-height:680px){:root{--zh:0.7907}}
+@media(min-width:900px) and (min-height:690px){:root{--zh:0.8023}}
+@media(min-width:900px) and (min-height:700px){:root{--zh:0.8140}}
+@media(min-width:900px) and (min-height:710px){:root{--zh:0.8256}}
+@media(min-width:900px) and (min-height:720px){:root{--zh:0.8372}}
+@media(min-width:900px) and (min-height:730px){:root{--zh:0.8488}}
+@media(min-width:900px) and (min-height:740px){:root{--zh:0.8605}}
+@media(min-width:900px) and (min-height:750px){:root{--zh:0.8721}}
+@media(min-width:900px) and (min-height:760px){:root{--zh:0.8837}}
+@media(min-width:900px) and (min-height:770px){:root{--zh:0.8953}}
+@media(min-width:900px) and (min-height:780px){:root{--zh:0.9070}}
+@media(min-width:900px) and (min-height:790px){:root{--zh:0.9186}}
+@media(min-width:900px) and (min-height:800px){:root{--zh:0.9302}}
+@media(min-width:900px) and (min-height:810px){:root{--zh:0.9419}}
+@media(min-width:900px) and (min-height:820px){:root{--zh:0.9535}}
+@media(min-width:900px) and (min-height:830px){:root{--zh:0.9651}}
+@media(min-width:900px) and (min-height:840px){:root{--zh:0.9767}}
+@media(min-width:900px) and (min-height:850px){:root{--zh:0.9884}}
+@media(min-width:900px) and (min-height:860px){:root{--zh:1.0000}}
+@media(min-width:900px) and (min-height:870px){:root{--zh:1.0116}}
+@media(min-width:900px) and (min-height:880px){:root{--zh:1.0233}}
+@media(min-width:900px) and (min-height:890px){:root{--zh:1.0349}}
+@media(min-width:900px) and (min-height:900px){:root{--zh:1.0465}}
+@media(min-width:900px) and (min-height:910px){:root{--zh:1.0581}}
+@media(min-width:900px) and (min-height:920px){:root{--zh:1.0698}}
+@media(min-width:900px) and (min-height:930px){:root{--zh:1.0814}}
+@media(min-width:900px) and (min-height:940px){:root{--zh:1.0930}}
+@media(min-width:900px) and (min-height:950px){:root{--zh:1.1047}}
+@media(min-width:900px) and (min-height:960px){:root{--zh:1.1163}}
+@media(min-width:900px) and (min-height:970px){:root{--zh:1.1279}}
+@media(min-width:900px) and (min-height:980px){:root{--zh:1.1395}}
+@media(min-width:900px) and (min-height:990px){:root{--zh:1.1512}}
+@media(min-width:900px) and (min-height:1000px){:root{--zh:1.1628}}
+@media(min-width:900px) and (min-height:1010px){:root{--zh:1.1744}}
+@media(min-width:900px) and (min-height:1020px){:root{--zh:1.1860}}
+@media(min-width:900px) and (min-height:1030px){:root{--zh:1.1977}}
+@media(min-width:900px) and (min-height:1040px){:root{--zh:1.2093}}
+@media(min-width:900px) and (min-height:1050px){:root{--zh:1.2209}}
+@media(min-width:900px) and (min-height:1060px){:root{--zh:1.2326}}
+@media(min-width:900px) and (min-height:1070px){:root{--zh:1.2442}}
+@media(min-width:900px) and (min-height:1080px){:root{--zh:1.2558}}
+@media(min-width:900px){
+:root{--z:min(var(--zw),var(--zh))}
+/* 구간의 배치, 글자, 여백은 확정된 시안 그대로 두고 전체 크기만 화면에 맞춘다 */
+.home main>section:not(#s1){zoom:var(--z)}
+
+/* 첫 화면 */
+.lp main #s1{min-height:calc(100svh / var(--z));display:flex;flex-direction:column;justify-content:center;align-items:center}
+.p-creative-kit #s1,.p-diagnosis #s1{padding-top:calc(72px / var(--z) + 20px);padding-bottom:100px}
+.p-consulting #s1{padding:calc(72px / var(--z) + 8px) 72px 76px}
+.p-consulting #s1 h1{font-size:56px;margin-top:14px}.p-consulting #s1 h1+p{margin-top:16px;font-size:17px}
+.p-consulting #s1 ul{flex:none;zoom:.8;margin-top:22px}
+
+/* 스크롤에 맞춰 움직이는 구간: 타이틀과 그림이 한 화면에 들어오고, 위아래는 넉넉히 비워 앞뒤 구간과 겹쳐 보이지 않게 한다 */
+.home #why{padding-top:180px}.home #why h2{font-size:46px}.home #why h2+p{margin-top:16px}.home #why [data-orb]{margin-top:0;height:584px}.home #why [data-orb]>*{font-size:20px}.home #why [data-orb]>.h31{font-size:32px}.home #why h3{margin-top:180px}
+.p-diagnosis #why{padding-top:180px;padding-bottom:180px}
+.p-consulting #points{padding-top:180px}.p-consulting #points h2{font-size:46px}.p-consulting #points [data-orbc]{height:590px;margin-top:8px}.p-consulting #points ul:has(>[data-step]){margin-top:300px}
+.home #issue{min-height:min(940px,calc(100svh / var(--z)));display:flex;flex-direction:column;justify-content:center}
+
+/* 키트 고민 카드: 형태는 그대로, 글자 크기와 자간만 */
+.p-creative-kit #s2 [data-need]>img+span{gap:9px;padding:24px 24px 28px}
+.p-creative-kit #s2 [data-need] strong{font-size:22px;line-height:1.4;letter-spacing:-0.0225em}
+.p-creative-kit #s2 [data-need] img+span>span{font-size:16.5px;line-height:1.6;letter-spacing:-0.0175em;text-wrap:pretty}
+
+/* 질문 구간은 위 카드와 넉넉히 띄운다 */
+.lp #faq,.p-creative-kit #s9{padding-top:72px}
+}
+/* 휴대폰: 컨설팅 첫 화면도 한 화면에. 화면이 낮으면 그림만 줄인다 */
+@media(max-width:899px){.p-consulting #s1{min-height:calc(100svh / var(--z));padding-top:92px;padding-bottom:92px}}
+@media(max-width:899px) and (min-aspect-ratio:46/100){.p-consulting #s1 ul{zoom:.9;margin-top:26px}}
+@media(max-width:899px) and (min-aspect-ratio:485/1000){.p-consulting #s1 ul{zoom:.8;margin-top:24px}.p-consulting #s1{padding-top:84px}}
+@media(max-width:899px) and (min-aspect-ratio:53/100){.p-consulting #s1 ul{zoom:.66;margin-top:18px}.p-consulting #s1{padding-top:76px}}

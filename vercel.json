@@ -4,6 +4,300 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/link",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/link",
+      "permanent": false
+    },
+    {
+      "source": "/link",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/link",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/creative-kit",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/creative-kit",
+      "permanent": false
+    },
+    {
+      "source": "/creative-kit",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/creative-kit",
+      "permanent": false
+    },
+    {
+      "source": "/diagnosis",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/diagnosis",
+      "permanent": false
+    },
+    {
+      "source": "/diagnosis",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/diagnosis",
+      "permanent": false
+    },
+    {
+      "source": "/consulting",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/consulting",
+      "permanent": false
+    },
+    {
+      "source": "/consulting",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/consulting",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/contact",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/contact",
+      "permanent": false
+    },
+    {
       "source": "/academy/foundation/:path*",
       "destination": "/academy",
       "permanent": false
