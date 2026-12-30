@@ -2,8 +2,8 @@
   const $ = (s, e = document) => e.querySelector(s), small = matchMedia('(max-width: 899px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // 상단 메뉴
-  const nav = $('#nav'), menu = $('#menu'), mb = $('#mb'), home = document.body.classList.contains('home');
-  const bar = () => nav.classList.toggle('on', !home || menu.classList.contains('open') || scrollY > innerHeight - 90);
+  const nav = $('#nav'), menu = $('#menu'), mb = $('#mb'), home = document.body.matches('.home, .clear'), edge = () => document.body.matches('.clear') ? 24 : innerHeight - 90;
+  const bar = () => nav.classList.toggle('on', !home || menu.classList.contains('open') || scrollY > edge());
   const toggle = (o) => { menu.classList.toggle('open', o); mb.textContent = o ? '닫기' : '메뉴'; mb.setAttribute('aria-expanded', o); document.documentElement.style.overflow = o ? 'hidden' : ''; bar(); };
   addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar); bar();
   mb.addEventListener('click', () => toggle(!menu.classList.contains('open')));
@@ -118,6 +118,8 @@ draw(still ? 0.75 : 0, 0); o.io.observe(el);
       } catch (_) { say('보내지 못했습니다. 다시 누르거나 hanna@chaeum.cloud로 보내 주세요.'); }
       sub.disabled = false;
     });
+    const about = { 'diagnosis-30': '브랜드 진단 30분을 신청합니다.', 'diagnosis-60': '브랜드 진단 1시간을 신청합니다.', consulting: '전략 컨설팅을 문의합니다.' }[new URLSearchParams(location.search).get('about')];
+    if (about && !val('message')) cf.elements.message.value = about + '\n';
     const pv = $('.pv', cf), box = $('#pvc');
     pv.addEventListener('click', () => { box.hidden = !box.hidden; pv.setAttribute('aria-expanded', !box.hidden); pv.textContent = box.hidden ? '자세히 보기' : '접기'; });
   }
