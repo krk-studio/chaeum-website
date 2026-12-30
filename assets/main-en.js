@@ -60,8 +60,13 @@ let d = 'M' + P[0].map((v) => v.toFixed(1)).join(' ');
 for (let j = 0; j < N; j++) { const a = P[(j + N - 1) % N], b = P[j], c = P[(j + 1) % N], f = P[(j + 2) % N]; d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (f[0] - b[0]) / 6, c[1] - (f[1] - b[1]) / 6, c[0], c[1]].map((v) => v.toFixed(1)).join(' '); }
 e.setAttribute('d', d + 'Z');
 };
+const PL = ['#F8F5F2', '#D6CCC5', '#F3EEEA', '#C9BEB7'].map(hex), NS = 'http://www.w3.org/2000/svg', sv = g.ownerSVGElement, uid = 'pl' + (window._pl = (window._pl || 0) + 1);
+const gr = cs.map((c, i) => { const e = document.createElementNS(NS, 'linearGradient'); e.id = uid + i; e.setAttribute('gradientUnits', 'userSpaceOnUse'); PL.forEach((v, j) => { const st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', [0, .42, .58, 1][j]); st.setAttribute('stop-color', 'rgb(' + v.join(',') + ')'); e.append(st); }); sv.append(e); c.setAttribute('fill', 'url(#' + e.id + ')'); return e; });
+bs.forEach((e) => e.setAttribute('fill', 'url(#' + uid + '0)'));
+const shine = (X, Y, m) => gr.forEach((e) => { const w = m ? 130 : 230; e.setAttribute('x1', X - w); e.setAttribute('y1', Y - w); e.setAttribute('x2', X + w); e.setAttribute('y2', Y + w); });
+const paint = (i, c) => PL.forEach((v, j) => gr[i].children[j].setAttribute('stop-color', mix(col[i], v, c)));
 const draw = (p, t) => {
-const W = el.clientWidth, H = el.clientHeight, m = W < 900, X = W / 2, Y = H / 2, n = cs.length - 1;
+const W = el.clientWidth, H = el.clientHeight, m = W < 900, X = W / 2, Y = H / 2, n = cs.length - 1; shine(X, Y, m);
 const S = m ? [[-112, -128, 50], [104, -150, 42], [-100, 44, 42], [116, 4, 46], [-40, 158, 46], [96, 146, 42]] : [[-440, -96, 92], [-210, 132, 76], [-150, -160, 70], [180, 128, 84], [236, -136, 74], [462, 28, 88]];
 const L = m ? [[-104, 128, 50], [-47, 126, 39], [14, 116, 47], [74, 142, 41], [127, 122, 49], [194, 116, 41]] : [[-108, 184, 82], [-42, 218, 62], [12, 256, 86], [66, 186, 62], [140, 232, 84], [196, 228, 64]];
 const C = m ? 66 : 112, sway = 0.07 * Math.sin(t * 0.45);
@@ -73,7 +78,7 @@ const br = L[k][1] * (1 + 0.06 * Math.sin(t * (0.8 + k * 0.07) + k * 2.2)), sx =
 let x = sx * (1 - into) + Math.cos(a) * br * out, y = sy * (1 - into) + Math.sin(a) * br * out, r = S[k][2] * (1 - into) + R * (0.6 + 0.4 * out) * into, c = into;
 x += (sx - x) * back; y += (sy - y) * back; r += (S[k][2] - r) * back; c *= 1 - back;
 const live = c * out, dir = Math.atan2(y, x);
-blob(cs[i], X + x, Y + y, r, 0.05 + 0.09 * live, t, k * 1.7, dir, 0.1 * live); cs[i].setAttribute('fill', mix(col[i], gold, c));
+blob(cs[i], X + x, Y + y, r, 0.05 + 0.09 * live, t, k * 1.7, dir, 0.1 * live); paint(i, c);
 const h = Math.hypot(x, y) || 1, md = (C + h - r) / 2 / h;
 blob(bs[k], X + x * md, Y + y * md, (m ? 21 : 37) * (1 + 0.14 * Math.sin(t * 0.9 + k * 1.4)) * sg(out, 0.3, 1) * (1 - sg(back, 0, 0.35)), 0.1, t, k * 2.9, dir, 0.5);
 ls[i].style.transform = 'translate(' + (X + x) + 'px,' + (Y + y) + 'px) translate(-50%,-50%)'; ls[i].style.opacity = Math.max(1 - sg(into, 0.25, 0.7), sg(out, 0.55, 0.95));
