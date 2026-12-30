@@ -83,13 +83,18 @@ ls[0].style.transform = 'translate(' + X + 'px,' + Y + 'px) translate(-50%,-50%)
 ring.style.opacity = core;
 g.setAttribute('filter', p > 0.22 && p < 0.985 ? 'url(#goo)' : 'none');
 };
-const K = [[0, 0], [0.9, 0.24], [2.6, 0.43], [4.7, 0.66], [9.4, 0.9], [10.7, 1]], D = 10.7, at = (s) => { let i = 1; while (i < K.length - 1 && s > K[i][0]) i++; const a = K[i - 1], b = K[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); }, o = { raf: 0, t: 0, last: 0, on: false, io: null }; this._orb = o; el.__draw = draw;
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tick = (n) => { if (o.last) o.t += Math.min(0.05, (n - o.last) / 1000); o.last = n; draw(at(o.t % D), o.t); if (o.on) o.raf = requestAnimationFrame(tick); };
-o.io = new IntersectionObserver((e) => { const h = e[e.length - 1], v = h.isIntersecting && (o.on || h.intersectionRatio >= 0.3); if (still || v === o.on) return; o.on = v; o.last = 0; if (v) o.raf = requestAnimationFrame(tick); else cancelAnimationFrame(o.raf); }, { threshold: [0, 0.3] });
-draw(still ? 0.75 : 0, 0); o.io.observe(el);
+// 여섯 방울이 스크롤을 따라 "브랜드 전략"으로 뭉쳐진다. 올리면 다시 흩어진다
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, o = { on: false, t: 0, last: 0, p: null };
+const aim = () => {
+const V = innerHeight, f = el.getBoundingClientRect(), c = f.top + f.height / 2, Q = [[Math.max(0.6 * V + f.height / 2, 0.8 * V), 0.1], [0.64 * V, 0.44], [0.45 * V, 0.66]];
+if (c >= Q[0][0]) return Q[0][1]; for (let i = 1; i < Q.length; i++) if (c > Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (a[0] - c) / (a[0] - b[0]); } return 0.66;
+};
+el.__draw = draw; el.__aim = aim;
+if (still) { const once = () => draw(0.75, 0); once(); addEventListener('resize', once); return; }
+const tick = (n) => { if (!o.on) return; const d = o.last ? Math.min(0.05, (n - o.last) / 1000) : 0; o.last = n; o.t += d; const g = aim(); o.p = o.p === null ? g : o.p + (g - o.p) * (1 - Math.exp(-d * 9)); el.__p = o.p; draw(o.p, o.t); requestAnimationFrame(tick); };
+new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v === o.on) return; o.on = v; o.last = 0; if (v) requestAnimationFrame(tick); }).observe(el);
+draw(0.1, 0);
 }).call({}, orb);
-    addEventListener('resize', () => { if (calm.matches && orb.__draw) orb.__draw(0.75, 0); });
   }
 
   // 문의 접수: Make를 거쳐 노션과 Slack으로 도착한다

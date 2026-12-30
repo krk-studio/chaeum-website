@@ -25,7 +25,7 @@ if (!el) return;
 const q = (s) => [...el.querySelectorAll(s)], cs = q('[data-c]'), lit = q('[data-lit]'), ln = q('[data-lens]'), tx = q('[data-tx]'), rp = q('[data-rp]')[0], fin = q('[data-fin]')[0];
 const sg = (p, a, b) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
 const draw = (s, t) => {
-const W = el.clientWidth, H = el.clientHeight, m = W < 900, X = W / 2, Y = H / 2, r = cs[0].offsetWidth / 2, go = sg(s, 6.3, 7.8), out = (1 - sg(s, 11.7, 12.5)) * (t < 12.8 ? 1 : sg(s, 0, 0.6));
+const W = el.clientWidth, H = el.clientHeight, m = W < 900, X = W / 2, Y = H / 2, r = cs[0].offsetWidth / 2, go = sg(s, 6.3, 7.8), out = (1 - sg(s, 11.7, 12.5));
 const on = [0.3, 1.5, 2.7, 3.9].map((a) => sg(s, a, a + 0.9)), wide = m ? 12 : 36, over = m ? 26 : 46;
 const gap = [1, 2, 3].map((i) => wide - (wide + over) * on[i]), pos = [0]; gap.forEach((g, i) => pos.push(pos[i] + r * 2 + g));
 const mid = pos[3] / 2, bob = (i) => Math.sin(t * 0.8 + i * 1.3) * (m ? 2 : 5) * (1 - go);
@@ -40,11 +40,17 @@ const fk = sg(s, 7.4, 8.1), z = 0.76 + 0.24 * sg(s, 7.4, 8.4) + 0.012 * Math.sin
 fin.style.opacity = fk * out; fin.style.transform = 'translate(' + X + 'px,' + Y + 'px) translate(-50%,-50%) scale(' + z.toFixed(4) + ')'; fin.firstElementChild.style.opacity = sg(s, 7.9, 8.6);
 rp.style.opacity = (u > 0 && u < 1 ? 0.7 * (1 - u) : 0) * out; rp.style.transform = 'translate(' + X + 'px,' + Y + 'px) translate(-50%,-50%) scale(' + (1 + 0.55 * (1 - (1 - u) * (1 - u))).toFixed(3) + ')';
 };
-const D = 12.8, o = { raf: 0, t: 0, last: 0, on: false, io: null }; this._flow = o; el.__draw = draw;
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tick = (n) => { if (o.last) o.t += Math.min(0.05, (n - o.last) / 1000); o.last = n; draw(o.t % D, o.t); if (o.on) o.raf = requestAnimationFrame(tick); };
-o.io = new IntersectionObserver((e) => { const h = e[e.length - 1], v = h.isIntersecting && (o.on || h.intersectionRatio >= 0.3); if (still || v === o.on) return; o.on = v; o.last = 0; if (v) o.raf = requestAnimationFrame(tick); else cancelAnimationFrame(o.raf); }, { threshold: [0, 0.3] });
-draw(still ? 5.6 : 0, 0); o.io.observe(el);
+// 공개 사이트: 네 원이 스크롤을 따라 이어지고 하나로 합쳐진다. 올리면 다시 풀린다
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, o = { on: false, t: 0, last: 0, p: null };
+const aim = () => {
+const V = innerHeight, m = el.clientWidth < 900, f = el.getBoundingClientRect(), c = f.top + f.height / 2, Q = [[Math.max(0.75 * V + f.height / 2, 0.8 * V), 0.2], [(m ? 0.56 : 0.62) * V, 4.9], [(m ? 0.52 : 0.57) * V, 6.2], [(m ? 0.34 : 0.4) * V, 9.6]];
+if (c >= Q[0][0]) return Q[0][1]; for (let i = 1; i < Q.length; i++) if (c > Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (a[0] - c) / (a[0] - b[0]); } return 9.6;
+};
+el.__draw = draw; el.__aim = aim;
+if (still) { const once = () => draw(5.6, 0); once(); addEventListener('resize', once); return; }
+const tick = (n) => { if (!o.on) return; const d = o.last ? Math.min(0.05, (n - o.last) / 1000) : 0; o.last = n; o.t += d; const g = aim(); o.p = o.p === null ? g : o.p + (g - o.p) * (1 - Math.exp(-d * 9)); el.__p = o.p; draw(o.p, o.t); requestAnimationFrame(tick); };
+new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v === o.on) return; o.on = v; o.last = 0; if (v) requestAnimationFrame(tick); }).observe(el);
+draw(0.2, 0);
 };
   const orbc = function (el) {
 if (this._orbc) { cancelAnimationFrame(this._orbc.raf); this._orbc.io.disconnect(); this._orbc = null; }
