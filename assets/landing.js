@@ -206,7 +206,7 @@ const iv = setInterval(tick, 1000); tick(); first = false;
 })();
 // 유리 말풍선: 이음새가 보이지 않게 실제 크기에 맞춘 한 장으로 그린다
 (() => {
-  const L = document.querySelectorAll('.l124,.l267,.l280,.l391'); let n = 0;
+  const L = document.querySelectorAll('.l124,.l267,.l280,.l390'); let n = 0;
   const stops = (a, b) => `<stop offset="0" stop-color="#fff" stop-opacity="${a}"/><stop offset=".42" stop-color="#fff" stop-opacity="${b}"/><stop offset="1" stop-color="#fff" stop-opacity="${b}"/>`;
   L.forEach((el) => {
     const id = 'gl' + n++; let key = '';
