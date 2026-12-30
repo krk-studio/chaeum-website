@@ -1,0 +1,148 @@
+/* 화면 크기에 맞추기. fit.py가 만든 파일 */
+:root{--zw:1;--zh:.72}
+@media(min-width:900px){:root{--zw:0.7031}}
+@media(min-width:920px){:root{--zw:0.7188}}
+@media(min-width:940px){:root{--zw:0.7344}}
+@media(min-width:960px){:root{--zw:0.7500}}
+@media(min-width:980px){:root{--zw:0.7656}}
+@media(min-width:1000px){:root{--zw:0.7812}}
+@media(min-width:1020px){:root{--zw:0.7969}}
+@media(min-width:1040px){:root{--zw:0.8125}}
+@media(min-width:1060px){:root{--zw:0.8281}}
+@media(min-width:1080px){:root{--zw:0.8438}}
+@media(min-width:1100px){:root{--zw:0.8594}}
+@media(min-width:1120px){:root{--zw:0.8750}}
+@media(min-width:1140px){:root{--zw:0.8906}}
+@media(min-width:1160px){:root{--zw:0.9062}}
+@media(min-width:1180px){:root{--zw:0.9219}}
+@media(min-width:1200px){:root{--zw:0.9375}}
+@media(min-width:1220px){:root{--zw:0.9531}}
+@media(min-width:1240px){:root{--zw:0.9688}}
+@media(min-width:1260px){:root{--zw:0.9844}}
+@media(min-width:1280px){:root{--zw:1.0000}}
+@media(min-width:1300px){:root{--zw:1.0156}}
+@media(min-width:1320px){:root{--zw:1.0312}}
+@media(min-width:1340px){:root{--zw:1.0469}}
+@media(min-width:1360px){:root{--zw:1.0625}}
+@media(min-width:1380px){:root{--zw:1.0781}}
+@media(min-width:1400px){:root{--zw:1.0938}}
+@media(min-width:1420px){:root{--zw:1.1094}}
+@media(min-width:1440px){:root{--zw:1.1250}}
+@media(min-width:1460px){:root{--zw:1.1406}}
+@media(min-width:1480px){:root{--zw:1.1562}}
+@media(min-width:1500px){:root{--zw:1.1719}}
+@media(min-width:1520px){:root{--zw:1.1875}}
+@media(min-width:1540px){:root{--zw:1.2031}}
+@media(min-width:1560px){:root{--zw:1.2188}}
+@media(min-width:1580px){:root{--zw:1.2344}}
+@media(min-width:1600px){:root{--zw:1.2500}}
+@media(min-width:900px) and (min-height:620px){:root{--zh:0.7209}}
+@media(min-width:900px) and (min-height:630px){:root{--zh:0.7326}}
+@media(min-width:900px) and (min-height:640px){:root{--zh:0.7442}}
+@media(min-width:900px) and (min-height:650px){:root{--zh:0.7558}}
+@media(min-width:900px) and (min-height:660px){:root{--zh:0.7674}}
+@media(min-width:900px) and (min-height:670px){:root{--zh:0.7791}}
+@media(min-width:900px) and (min-height:680px){:root{--zh:0.7907}}
+@media(min-width:900px) and (min-height:690px){:root{--zh:0.8023}}
+@media(min-width:900px) and (min-height:700px){:root{--zh:0.8140}}
+@media(min-width:900px) and (min-height:710px){:root{--zh:0.8256}}
+@media(min-width:900px) and (min-height:720px){:root{--zh:0.8372}}
+@media(min-width:900px) and (min-height:730px){:root{--zh:0.8488}}
+@media(min-width:900px) and (min-height:740px){:root{--zh:0.8605}}
+@media(min-width:900px) and (min-height:750px){:root{--zh:0.8721}}
+@media(min-width:900px) and (min-height:760px){:root{--zh:0.8837}}
+@media(min-width:900px) and (min-height:770px){:root{--zh:0.8953}}
+@media(min-width:900px) and (min-height:780px){:root{--zh:0.9070}}
+@media(min-width:900px) and (min-height:790px){:root{--zh:0.9186}}
+@media(min-width:900px) and (min-height:800px){:root{--zh:0.9302}}
+@media(min-width:900px) and (min-height:810px){:root{--zh:0.9419}}
+@media(min-width:900px) and (min-height:820px){:root{--zh:0.9535}}
+@media(min-width:900px) and (min-height:830px){:root{--zh:0.9651}}
+@media(min-width:900px) and (min-height:840px){:root{--zh:0.9767}}
+@media(min-width:900px) and (min-height:850px){:root{--zh:0.9884}}
+@media(min-width:900px) and (min-height:860px){:root{--zh:1.0000}}
+@media(min-width:900px) and (min-height:870px){:root{--zh:1.0116}}
+@media(min-width:900px) and (min-height:880px){:root{--zh:1.0233}}
+@media(min-width:900px) and (min-height:890px){:root{--zh:1.0349}}
+@media(min-width:900px) and (min-height:900px){:root{--zh:1.0465}}
+@media(min-width:900px) and (min-height:910px){:root{--zh:1.0581}}
+@media(min-width:900px) and (min-height:920px){:root{--zh:1.0698}}
+@media(min-width:900px) and (min-height:930px){:root{--zh:1.0814}}
+@media(min-width:900px) and (min-height:940px){:root{--zh:1.0930}}
+@media(min-width:900px) and (min-height:950px){:root{--zh:1.1047}}
+@media(min-width:900px) and (min-height:960px){:root{--zh:1.1163}}
+@media(min-width:900px) and (min-height:970px){:root{--zh:1.1279}}
+@media(min-width:900px) and (min-height:980px){:root{--zh:1.1395}}
+@media(min-width:900px) and (min-height:990px){:root{--zh:1.1512}}
+@media(min-width:900px) and (min-height:1000px){:root{--zh:1.1628}}
+@media(min-width:900px) and (min-height:1010px){:root{--zh:1.1744}}
+@media(min-width:900px) and (min-height:1020px){:root{--zh:1.1860}}
+@media(min-width:900px) and (min-height:1030px){:root{--zh:1.1977}}
+@media(min-width:900px) and (min-height:1040px){:root{--zh:1.2093}}
+@media(min-width:900px) and (min-height:1050px){:root{--zh:1.2209}}
+@media(min-width:900px) and (min-height:1060px){:root{--zh:1.2326}}
+@media(min-width:900px) and (min-height:1070px){:root{--zh:1.2442}}
+@media(min-width:900px) and (min-height:1080px){:root{--zh:1.2558}}
+@media(min-width:900px){
+:root{--z:min(var(--zw),var(--zh))}
+/* 구간의 위아래 여백: 상단 메뉴 72px은 배율을 받지 않는다 */
+.lp main section,.home main>section:not(#s1){--pt:calc(72px / var(--z) + 28px);--full:min(940px,calc(100svh / var(--z)))}
+.home main>section:not(#s1){zoom:var(--z)}
+.lp main h2,.home main>section:not(#s1):not(#issue):not(#s5) h2{font-size:46px}
+
+/* 첫 화면 */
+.lp main #s1{min-height:calc(100svh / var(--z));display:flex;flex-direction:column;justify-content:center;align-items:center}
+.p-creative-kit #s1,.p-diagnosis #s1{padding-top:calc(72px / var(--z) + 20px);padding-bottom:100px}
+.p-consulting #s1{padding:calc(72px / var(--z) + 8px) 72px 76px}
+.p-consulting #s1 h1{font-size:56px;margin-top:14px}.p-consulting #s1 h1+p{margin-top:16px;font-size:17px}
+.p-consulting #s1 ul{flex:none;zoom:.86;margin-top:22px}
+
+/* 홈 */
+.home #issue{min-height:var(--full);display:flex;flex-direction:column;justify-content:center;padding:var(--pt) 72px 72px}.home #issue h2{font-size:92px}.home #issue h2+p{font-size:27px;margin-top:52px}
+.home #why{padding:var(--pt) 72px 64px}.home #why h2+p{margin-top:16px}.home #why [data-orb]{margin-top:0;height:584px}.home #why [data-orb]>*{font-size:20px}.home #why [data-orb]>.h31{font-size:32px}
+.home #why h3{margin-top:0;padding-top:var(--pt);font-size:44px}.home #why ul{margin-top:44px}
+.home #pick{padding:var(--pt) 72px 32px}.home #pick>p:last-child{margin-top:14px}.home #pick>p:first-child{margin-bottom:14px}.home #pick>ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;max-width:1160px}
+.home #pick>ul>li{padding:26px 26px 24px;gap:22px;grid-column:auto}.home #pick h3{font-size:27px}.home #pick li p{font-size:16px}.home #pick li p:not([class="h90"]){min-height:3.2em}.home #pick .h90{font-size:23px}.home #pick .h90 s{font-size:14px;margin-left:2px}.home #pick li a{padding:0 20px}
+.home #pick .h96,.home #pick .h103{height:206px}.home #pick .h79{height:206px;aspect-ratio:auto;display:block}
+.home #consult .h98{display:flex;flex-direction:column;gap:26px;flex:1;justify-content:space-between}.home #consult .h104{align-self:stretch}
+.home #s5{padding:var(--pt) 40px 88px}.home #s5 h2{font-size:42px}.home #s5 h3{font-size:25px}.home #s5 ol{margin-top:56px}
+
+/* Creative Kit */
+.p-creative-kit #s2{padding:var(--pt) 72px 40px}.p-creative-kit #s2 h2+p{margin-top:12px;font-size:17px}
+.p-creative-kit #s2 h2~div{margin-top:28px;gap:14px;max-width:1136px;margin-left:auto;margin-right:auto}
+.p-creative-kit #s2 [data-need]{flex-direction:row;align-items:stretch;min-height:210px;border-radius:24px}
+.p-creative-kit #s2 [data-need]>img{width:37%;height:auto;aspect-ratio:auto;flex:none;object-position:50% 40%}.p-creative-kit #s2 [data-need]:first-child>img{object-position:22% 50%}
+.p-creative-kit #s2 [data-need]>img+span{padding:18px 18px 18px 20px;justify-content:center;gap:8px}.p-creative-kit #s2 [data-need] strong{font-size:19px;line-height:1.4;letter-spacing:-.045em}.p-creative-kit #s2 [data-need] img+span>span{font-size:15px;line-height:1.55;letter-spacing:-.03em}
+.p-creative-kit #s2 [role=status]{margin-top:14px;font-size:22px}
+.p-creative-kit #s5{padding:var(--pt) 72px 32px}.p-creative-kit #s5 ol{margin-top:28px;gap:14px}
+.p-creative-kit #s5 li [role=img]{height:170px}.p-creative-kit #s5 li [role=img]>div{transform:translateX(-50%) scale(.53)}
+.p-creative-kit #s5 li [role=img]+div{padding:14px 28px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.p-creative-kit #s5 li h3{margin:0;font-size:22px}.p-creative-kit #s5 li p{grid-column:1/-1;margin-top:4px}
+.p-creative-kit #s6{padding:var(--pt) 72px 60px}
+.p-creative-kit #s8{padding:var(--pt) 72px 48px}.p-creative-kit #s8 h2+p{margin-top:14px}.p-creative-kit #s8 ul{margin-top:32px}.p-creative-kit #s8 li{padding:28px 32px 26px;gap:24px}
+
+/* 진단 */
+.p-diagnosis #points,.p-diagnosis #why{padding:var(--pt) 72px 56px}.p-diagnosis #points ul{margin-top:44px}
+.p-diagnosis #talk{padding:var(--pt) 72px 44px}.p-diagnosis #talk ul{margin-top:24px;gap:13px}.p-diagnosis #talk li{zoom:.86}.p-diagnosis #talk h2~div:last-child{margin-top:30px}.p-diagnosis #talk h2~div:last-child p{font-size:32px}
+
+/* 컨설팅 */
+.p-consulting #points{padding:calc(72px / var(--z) + 24px) 72px 64px}
+.p-consulting #worry{padding:var(--pt) 72px 60px}.p-consulting #worry ul{margin-top:44px;gap:28px}.p-consulting #worry ul+div{margin-top:60px}.p-consulting #worry ul+div p{font-size:38px}
+.p-consulting #case{padding:var(--pt) 72px 44px}.p-consulting #case>.od{zoom:.84;max-width:1200px}
+
+/* 상품 가격 카드 */
+.lp #price{padding:calc(72px / var(--z) + 16px) 72px 22px}.lp #price>p:first-child{margin-bottom:8px}.lp #price h2{font-size:40px}
+.lp #price [data-gal]{grid-template-columns:402px minmax(0,1fr);gap:40px;padding:24px 36px 24px 24px;margin-top:22px;align-items:center}
+.lp #price [data-gal]>div:first-child{zoom:.67}
+.lp #price [data-gal] h3{font-size:42px}.lp #price [data-gal] h3+p{margin-top:6px}.lp #price [data-gal]>div:last-child>[role=group]{margin-top:14px}
+.lp #price [data-gal]>div:last-child>p:has(svg){margin-top:12px}.lp #price [data-gal] [data-price]{font-size:46px}.lp #price [data-gal] a[data-mo]{min-height:56px;margin-top:10px;font-size:19px}
+.lp #price [data-gal] a[data-mo]+p{margin-top:8px;font-size:14px}.lp #price [data-gal] a[data-mo]+p+div{margin-top:12px;padding:14px 22px 6px}
+.lp #price [data-gal] a[data-mo]+p+div>p{font-size:17px;margin-bottom:6px}.lp #price [data-gal] ul:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.lp #price [data-gal] ul li{font-size:15px;letter-spacing:-.045em;gap:8px}
+.lp #price [data-gal]+p{margin-top:10px;font-size:14px}.p-diagnosis #price [data-gal]{padding-top:18px;padding-bottom:18px;margin-top:16px}
+
+.lp #faq{padding-top:var(--pt)}
+}
+/* 휴대폰: 컨설팅 첫 화면도 한 화면에. 화면이 낮으면 그림만 줄인다 */
+@media(max-width:899px){.p-consulting #s1{min-height:calc(100svh / var(--z));padding-top:92px;padding-bottom:92px}}
+@media(max-width:899px) and (min-aspect-ratio:46/100){.p-consulting #s1 ul{zoom:.9;margin-top:26px}}
+@media(max-width:899px) and (min-aspect-ratio:485/1000){.p-consulting #s1 ul{zoom:.8;margin-top:24px}.p-consulting #s1{padding-top:84px}}
+@media(max-width:899px) and (min-aspect-ratio:53/100){.p-consulting #s1 ul{zoom:.66;margin-top:18px}.p-consulting #s1{padding-top:76px}}
