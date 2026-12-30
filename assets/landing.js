@@ -42,7 +42,19 @@ rp.style.opacity = (u > 0 && u < 1 ? 0.7 * (1 - u) : 0) * out; rp.style.transfor
 };
 // 공개 사이트: 네 원이 스크롤을 따라 이어지고 하나로 합쳐진다. 올리면 다시 풀린다
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, o = { on: false, t: 0, last: 0, p: null };
+// 컴퓨터: 타이틀과 그림을 한 화면에 붙잡아 두고, 스크롤한 만큼 효과가 끝까지 진행된 뒤 놓아준다
+const pc = matchMedia('(min-width: 900px)'), box = document.createElement('div'), pin = document.createElement('div'), sec = el.parentElement;
+let S = 0, D = 0;
+if (!still) { sec.insertBefore(box, sec.firstChild); box.append(pin); while (box.nextSibling && !pin.contains(el)) pin.append(box.nextSibling); pin.style.display = 'flow-root'; }
+const fit = () => {
+if (still) return; if (!pc.matches) { D = 0; box.style.height = pin.style.position = pin.style.top = ''; return; }
+const V = innerHeight, k = pin.getBoundingClientRect().width / pin.offsetWidth || 1, h = pin.getBoundingClientRect().height; S = 72 + Math.max(0, (V - 72 - h) / 2); D = h > V ? 0 : V;
+pin.style.position = 'sticky'; pin.style.top = S / k + 'px'; box.style.height = (h + D) / k + 'px';
+};
+fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+const held = (q) => { const s = S - box.getBoundingClientRect().top, Q = q.map((a) => [a[0] < 0 ? a[0] * innerHeight : a[0] * D, a[1]]); if (s <= Q[0][0]) return Q[0][1]; for (let i = 1; i < Q.length; i++) if (s < Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); } return Q[Q.length - 1][1]; };
 const aim = () => {
+if (D) return held([[-0.3, 0.2], [0, 1.4], [0.42, 4.9], [0.55, 6.2], [0.86, 9.6]]);
 const V = innerHeight, m = el.clientWidth < 900, f = el.getBoundingClientRect(), c = f.top + f.height / 2, Q = [[Math.max(0.75 * V + f.height / 2, 0.8 * V), 0.2], [(m ? 0.56 : 0.62) * V, 4.9], [(m ? 0.52 : 0.57) * V, 6.2], [(m ? 0.34 : 0.4) * V, 9.6]];
 if (c >= Q[0][0]) return Q[0][1]; for (let i = 1; i < Q.length; i++) if (c > Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (a[0] - c) / (a[0] - b[0]); } return 9.6;
 };

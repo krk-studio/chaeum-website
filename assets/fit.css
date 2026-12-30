@@ -85,10 +85,8 @@
 @media(min-width:900px) and (min-height:1080px){:root{--zh:1.2558}}
 @media(min-width:900px){
 :root{--z:min(var(--zw),var(--zh))}
-/* 구간의 위아래 여백: 상단 메뉴 72px은 배율을 받지 않는다 */
-.lp main section,.home main>section:not(#s1){--pt:calc(72px / var(--z) + 28px);--full:min(940px,calc(100svh / var(--z)))}
+/* 구간의 배치, 글자, 여백은 확정된 시안 그대로 두고 전체 크기만 화면에 맞춘다 */
 .home main>section:not(#s1){zoom:var(--z)}
-.lp main h2,.home main>section:not(#s1):not(#issue):not(#s5):not(#pick) h2{font-size:46px}
 
 /* 첫 화면 */
 .lp main #s1{min-height:calc(100svh / var(--z));display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -97,46 +95,19 @@
 .p-consulting #s1 h1{font-size:56px;margin-top:14px}.p-consulting #s1 h1+p{margin-top:16px;font-size:17px}
 .p-consulting #s1 ul{flex:none;zoom:.86;margin-top:22px}
 
-/* 홈 */
-.home #issue{min-height:var(--full);display:flex;flex-direction:column;justify-content:center;padding:var(--pt) 72px 72px}.home #issue h2{font-size:92px}.home #issue h2+p{font-size:27px;margin-top:52px}
-.home #why{padding:var(--pt) 72px 64px}.home #why h2+p{margin-top:16px}.home #why [data-orb]{margin-top:0;height:584px}.home #why [data-orb]>*{font-size:20px}.home #why [data-orb]>.h31{font-size:32px}
-.home #why h3{margin-top:0;padding-top:var(--pt);font-size:44px}.home #why ul{margin-top:44px}
-.home #pick{padding:var(--pt) 72px 96px}.home #pick h2{font-size:55px}.home #pick h3{font-size:30px}.home #pick .h90{font-size:26px}
-.home #s5{padding:var(--pt) 40px 88px}.home #s5 h2{font-size:42px}.home #s5 h3{font-size:25px}.home #s5 ol{margin-top:56px}
+/* 스크롤에 맞춰 움직이는 구간: 타이틀과 그림이 한 화면에 들어오고, 위아래는 넉넉히 비워 앞뒤 구간과 겹쳐 보이지 않게 한다 */
+.home #why{padding-top:180px}.home #why h2{font-size:46px}.home #why h2+p{margin-top:16px}.home #why [data-orb]{margin-top:0;height:584px}.home #why [data-orb]>*{font-size:20px}.home #why [data-orb]>.h31{font-size:32px}.home #why h3{margin-top:180px}
+.p-diagnosis #why{padding-top:180px;padding-bottom:180px}
+.p-consulting #points{padding-top:200px}.p-consulting #points h2{font-size:46px}
+.home #issue{min-height:min(940px,calc(100svh / var(--z)));display:flex;flex-direction:column;justify-content:center}
 
-/* Creative Kit */
-.p-creative-kit #s2{padding:var(--pt) 72px 40px}.p-creative-kit #s2 h2+p{margin-top:12px;font-size:17px}
-.p-creative-kit #s2 h2~div{margin-top:28px;gap:14px;max-width:1136px;margin-left:auto;margin-right:auto}
-.p-creative-kit #s2 [data-need]{flex-direction:row;align-items:stretch;min-height:210px;border-radius:24px}
-.p-creative-kit #s2 [data-need]>img{width:37%;height:auto;aspect-ratio:auto;flex:none;object-position:50% 40%}.p-creative-kit #s2 [data-need]:first-child>img{object-position:22% 50%}
-.p-creative-kit #s2 [data-need]>img+span{padding:18px 18px 18px 20px;justify-content:center;gap:8px}.p-creative-kit #s2 [data-need] strong{font-size:19px;line-height:1.4;letter-spacing:-.045em}.p-creative-kit #s2 [data-need] img+span>span{font-size:15px;line-height:1.55;letter-spacing:-.03em}
-.p-creative-kit #s2 [role=status]{margin-top:14px;font-size:22px}
-.p-creative-kit #s5{padding:var(--pt) 72px 32px}.p-creative-kit #s5 ol{margin-top:28px;gap:14px}
-.p-creative-kit #s5 li [role=img]{height:170px}.p-creative-kit #s5 li [role=img]>div{transform:translateX(-50%) scale(.53)}
-.p-creative-kit #s5 li [role=img]+div{padding:14px 28px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.p-creative-kit #s5 li h3{margin:0;font-size:22px}.p-creative-kit #s5 li p{grid-column:1/-1;margin-top:4px}
-.p-creative-kit #s6{padding:var(--pt) 72px 60px}
-.p-creative-kit #s8{padding:var(--pt) 72px 48px}.p-creative-kit #s8 h2+p{margin-top:14px}.p-creative-kit #s8 ul{margin-top:32px}.p-creative-kit #s8 li{padding:28px 32px 26px;gap:24px}
+/* 키트 고민 카드: 형태는 그대로, 글자 크기와 자간만 */
+.p-creative-kit #s2 [data-need]>img+span{gap:9px;padding:24px 24px 28px}
+.p-creative-kit #s2 [data-need] strong{font-size:22px;line-height:1.4;letter-spacing:-.045em}
+.p-creative-kit #s2 [data-need] img+span>span{font-size:16.5px;line-height:1.6;letter-spacing:-.035em;text-wrap:pretty}
 
-/* 진단 */
-.p-diagnosis #points,.p-diagnosis #why{padding:var(--pt) 72px 56px}.p-diagnosis #points ul{margin-top:44px}
-.p-diagnosis #talk{padding:var(--pt) 72px 44px}.p-diagnosis #talk ul{margin-top:24px;gap:13px}.p-diagnosis #talk li{zoom:.86}.p-diagnosis #talk h2~div:last-child{margin-top:30px}.p-diagnosis #talk h2~div:last-child p{font-size:32px}
-
-/* 컨설팅 */
-.p-consulting #points{padding:calc(72px / var(--z) + 24px) 72px 64px}
-.p-consulting #worry{padding:var(--pt) 72px 60px}.p-consulting #worry ul{margin-top:44px;gap:28px}.p-consulting #worry ul+div{margin-top:60px}.p-consulting #worry ul+div p{font-size:38px}
-.p-consulting #case{padding:var(--pt) 72px 44px}.p-consulting #case>.od{zoom:.84;max-width:1200px}
-
-/* 상품 가격 카드 */
-.lp #price{padding:calc(72px / var(--z) + 16px) 72px 22px}.lp #price>p:first-child{margin-bottom:8px}.lp #price h2{font-size:40px}
-.lp #price [data-gal]{grid-template-columns:402px minmax(0,1fr);gap:40px;padding:24px 36px 24px 24px;margin-top:22px;align-items:center}
-.lp #price [data-gal]>div:first-child{zoom:.67}
-.lp #price [data-gal] h3{font-size:42px}.lp #price [data-gal] h3+p{margin-top:6px}.lp #price [data-gal]>div:last-child>[role=group]{margin-top:14px}
-.lp #price [data-gal]>div:last-child>p:has(svg){margin-top:12px}.lp #price [data-gal] [data-price]{font-size:46px}.lp #price [data-gal] a[data-mo]{min-height:56px;margin-top:10px;font-size:19px}
-.lp #price [data-gal] a[data-mo]+p{margin-top:8px;font-size:14px}.lp #price [data-gal] a[data-mo]+p+div{margin-top:12px;padding:14px 22px 6px}
-.lp #price [data-gal] a[data-mo]+p+div>p{font-size:17px;margin-bottom:6px}.lp #price [data-gal] ul:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.lp #price [data-gal] ul li{font-size:15px;letter-spacing:-.045em;gap:8px}
-.lp #price [data-gal]+p{margin-top:10px;font-size:14px}.p-diagnosis #price [data-gal]{padding-top:18px;padding-bottom:18px;margin-top:16px}
-
-.lp #faq{padding-top:var(--pt)}
+/* 질문 구간은 위 카드와 넉넉히 띄운다 */
+.lp #faq,.p-creative-kit #s9{padding-top:72px}
 }
 /* 휴대폰: 컨설팅 첫 화면도 한 화면에. 화면이 낮으면 그림만 줄인다 */
 @media(max-width:899px){.p-consulting #s1{min-height:calc(100svh / var(--z));padding-top:92px;padding-bottom:92px}}
