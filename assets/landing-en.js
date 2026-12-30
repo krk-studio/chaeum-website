@@ -109,18 +109,18 @@ ls[0].style.transform = 'translate(' + X + 'px,' + Y + 'px) translate(-50%,-50%)
 ring.style.opacity = core;
 const er = el.getBoundingClientRect(), lr = list.getBoundingClientRect(), zk = er.width / W || 1, oy = (lr.top - er.top) / zk, ox = (lr.left - er.left) / zk, box = cards.map((c) => [ox + c.offsetLeft, oy + c.offsetTop, c.offsetWidth, c.offsetHeight]), fade = 1 - sg(p, 0.89, 0.93), z = pos[m ? 3 : 5];
 box.forEach((b, j) => {
-const q0 = box[j - 1], s0 = 0.6 + j * 0.073, tm = (v) => Math.min(1, Math.max(0, (p - s0 - v) / 0.037)), lx = b[0] + b[2] * (j === 0 ? 0.5 : m ? (j === 1 ? 0.72 : 0.28) : 0.26), ly = b[1] + 34;
-const from = j === 0 ? [z[0], z[1]] : m ? [lx, q0[1] + q0[3] - 26] : [q0[0] + q0[2] * 0.8, q0[1] + 30], lift = j === 0 || m ? 0 : 92;
-[0, 0.007, 0.013].forEach((lag, n) => {
+const q0 = box[j - 1], row = j > 0 && Math.abs(b[1] - q0[1]) < 4, side = j > 0 && !row && b[2] < q0[2] * 1.5, s0 = 0.6 + j * 0.044, tm = (v) => Math.min(1, Math.max(0, (p - s0 - v) / 0.022)), lx = b[0] + b[2] * (j === 0 ? 0.5 : m ? (j % 2 ? 0.72 : 0.28) : row ? 0.26 : 0.78), ly = b[1] + 34;
+const from = j === 0 ? [z[0], z[1]] : !row ? [!m && side ? q0[0] + q0[2] * 0.12 : lx, q0[1] + q0[3] - 26] : [q0[0] + q0[2] * 0.8, q0[1] + 30], lift = row ? 92 : 0;
+[0, 0.004, 0.008].forEach((lag, n) => {
 const u = tm(lag), e = ds[j * 3 + n], v = j === 0 ? Math.pow(u, 1.7) : u, x = from[0] + (lx - from[0]) * (j === 0 ? Math.sin(u * Math.PI / 2) : u), y = from[1] + (ly - from[1]) * v - lift * 4 * u * (1 - u);
 if (u <= 0 || u >= 1) { e.setAttribute('d', ''); return; }
-const R = [m ? 25 : 44, m ? 10 : 17, m ? 6 : 9][n] * sg(u, 0, 0.3), vy = j === 0 || m ? 1 : (ly - from[1]) - lift * 4 * (1 - 2 * u), vx = j === 0 ? (lx - from[0]) / 400 * (1 - u) : m ? 0 : lx - from[0];
+const R = [m ? 25 : 44, m ? 10 : 17, m ? 6 : 9][n] * sg(u, 0, 0.3), vy = !row ? 1 : (ly - from[1]) - lift * 4 * (1 - 2 * u), vx = j === 0 ? (lx - from[0]) / 400 * (1 - u) : !row ? 0 : lx - from[0];
 blob(e, x, y, R, 0.08, t, j * 2 + n, Math.atan2(vy, vx), 0.16);
 });
-const k = sg(p, s0 + 0.033, s0 + 0.085), far = Math.hypot(Math.max(lx - b[0], b[0] + b[2] - lx), b[3]) * 1.12;
+const k = sg(p, s0 + 0.018, s0 + 0.044), far = Math.hypot(Math.max(lx - b[0], b[0] + b[2] - lx), b[3]) * 1.12;
 rs[j].setAttribute('x', b[0]); rs[j].setAttribute('y', b[1]); rs[j].setAttribute('width', b[2]); rs[j].setAttribute('height', b[3]); rs[j].setAttribute('rx', m ? 16 : 28);
 blob(fs[j], lx, ly, far * k, 0.2 * (1 - 0.7 * k), t * 1.6, j * 2.4, 1.2, 0.12 * (1 - k)); fs[j].style.opacity = fade;
-panel[j].style.background = 'rgba(26,22,21,' + (0.3 + 0.44 * sg(k, 0.3, 0.7) * fade).toFixed(3) + ')';
+cards[j].firstElementChild.style.color = mix([255, 255, 255], [58, 49, 46], sg(k, 0.12, 0.4) * fade);
 });
 g.setAttribute('filter', p > 0.22 && p < 0.985 ? 'url(#goo3)' : 'none');
 };
@@ -139,9 +139,11 @@ fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready
 const held = (q) => { const s = S - box.getBoundingClientRect().top, Q = q.map((a) => [a[0] < 0 ? a[0] * innerHeight : a[0] * D, a[1]]); if (s <= Q[0][0]) return Q[0][1]; for (let i = 1; i < Q.length; i++) if (s < Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); } return Q[Q.length - 1][1]; };
 const aim = () => {
 // 도형이 다 만들어진 뒤에 카드가 올라오고, 그때 물방울이 떨어진다
-if (D) { const a = held([[-0.3, 0], [0, 0.1], [0.45, 0.43], [0.86, 0.6]]); if (a < 0.6) return a; const V = innerHeight, y = 1 - cards[0].getBoundingClientRect().top / V, Q = [[0.1, 0.6], [0.34, 0.673], [0.45, 0.746], [0.57, 0.831]]; if (y <= 0.1) return 0.6; for (let i = 1; i < 4; i++) if (y < Q[i][0]) { const u = Q[i - 1], b = Q[i]; return u[1] + (b[1] - u[1]) * (y - u[0]) / (b[0] - u[0]); } return 0.831; }
+if (D) { const a = held([[-0.3, 0], [0, 0.1], [0.45, 0.43], [0.86, 0.6]]); if (a < 0.6) return a; const V = innerHeight, t0 = cards[0].getBoundingClientRect().top, y = 1 - t0 / V, Q = [[0.1, 0.6]]; let c = 0, last = null;
+cards.forEach((e, j) => { const d = (e.getBoundingClientRect().top - t0) / V; c = last !== null && Math.abs(d - last) < 0.01 ? c + 1 : 0; last = d; const s = Math.max(d + 0.14 + c * 0.2, Q[Q.length - 1][0] + 0.001); Q.push([s, 0.6 + j * 0.044], [s + 0.2, 0.6 + (j + 1) * 0.044]); });
+if (y <= 0.1) return 0.6; for (let i = 1; i < Q.length; i++) if (y < Q[i][0]) { const u = Q[i - 1], b = Q[i]; return u[1] + (b[1] - u[1]) * (y - u[0]) / (b[0] - u[0]); } return 0.831; }
 const V = innerHeight, m = el.clientWidth < 900, f = el.getBoundingClientRect(), k = f.width / el.clientWidth, top = (e) => e.getBoundingClientRect().top - f.top, Q = [[-0.85 * V, 0], [Number(m ? el.dataset.ym : el.dataset.y) * k - 0.5 * V, 0.6]];
-cards.forEach((c, j) => { const y = top(c), s = m ? y - 0.72 * V : y - 0.66 * V + j * 0.1 * V, e = m ? y - 0.42 * V : s + 0.1 * V; Q.push([s, 0.6 + j * 0.073], [e, 0.6 + j * 0.073 + (j < 2 ? 0.073 : 0.085)]); });
+cards.forEach((c, j) => { const y = top(c), s = m ? y - 0.72 * V : y - 0.66 * V + j * 0.1 * V, e = m ? y - 0.42 * V : s + 0.1 * V; Q.push([s, 0.6 + j * 0.044], [e, 0.6 + (j + 1) * 0.044]); });
 for (let i = 1; i < Q.length; i++) Q[i][0] = Math.max(Q[i][0], Q[i - 1][0] + 1);
 const y = -f.top; if (y <= Q[0][0]) return 0; for (let i = 1; i < Q.length; i++) if (y < Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]); } return 0.831;
 };
@@ -212,7 +214,7 @@ const iv = setInterval(tick, 1000); tick(); first = false;
 })();
 // 유리 말풍선: 이음새가 보이지 않게 실제 크기에 맞춘 한 장으로 그린다
 (() => {
-  const L = document.querySelectorAll('.l124,.l267,.l280,.l385'); let n = 0;
+  const L = document.querySelectorAll('.l124,.l267,.l280,.l456'); let n = 0;
   const stops = (a, b) => `<stop offset="0" stop-color="#fff" stop-opacity="${a}"/><stop offset=".42" stop-color="#fff" stop-opacity="${b}"/><stop offset="1" stop-color="#fff" stop-opacity="${b}"/>`;
   L.forEach((el) => {
     const id = 'gl' + n++; let key = '';
