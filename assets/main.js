@@ -25,8 +25,11 @@
 if (this._cap) { cancelAnimationFrame(this._cap); this._cap = 0; }
 if (!el) return;
 const L = [[0.0, 0.85, "새벽까지", 2], [0.85, 1.99, "릴스 만들었는데", 2], [1.99, 3.43, "왜 주문이 없어요?", 2], [3.43, 4.11, "사진도", 4], [4.11, 5.07, "다시 찍고요", 4], [5.07, 6.03, "유행하는 음악도", 4], [6.03, 6.67, "썼어요!", 4], [6.67, 7.94, "알아요", 3], [7.94, 9.74, "대표님 탓 아니에요", 3], [9.74, 10.7, "콘셉트 없이", 3], [10.7, 11.37, "올려서 그래요", 3], [13.4, 14.87, "콘셉트 하나로", 9], [14.87, 15.81, "크리에이티브가", 9], [15.81, 17.2, "계속 나오게 해줘요", 9]];
-const v = el.parentNode.parentNode.querySelector('video'), sm = matchMedia('(max-width: 899px)'), Ym = JSON.parse(el.getAttribute('data-cap-m')), Yd = JSON.parse(el.getAttribute('data-cap')); let last = -1;
-const f = () => { const t = v.currentTime, i = L.findIndex((c) => t >= c[0] && t < c[1]); if (i !== last) { last = i; el.textContent = i < 0 ? '' : L[i][2]; if (i >= 0) el.style.top = (sm.matches ? Ym : Yd)[L[i][3]] + '%'; } this._cap = requestAnimationFrame(f); };
+const v = el.parentNode.parentNode.querySelector('video'), sm = matchMedia('(max-width: 899px)'), Ym = JSON.parse(el.getAttribute('data-cap-m')), Yd = JSON.parse(el.getAttribute('data-cap')); let last = '';
+// 컴퓨터: [시작, 끝, 왼쪽 구절, 오른쪽이 나오는 시간, 오른쪽 구절, 컷]. 오른쪽이 나올 때 왼쪽도 남는다
+const D = [[0.0, 1.99, "새벽까지", 0.85, "릴스 만들었는데", 2], [1.99, 3.43, "왜 주문이", 2.64, "없어요?", 2], [3.43, 5.07, "사진도", 4.11, "다시 찍고요", 4], [5.07, 6.67, "유행하는 음악도", 6.03, "썼어요!", 4], [6.67, 9.74, "알아요", 7.94, "대표님 탓 아니에요", 3], [9.74, 11.37, "콘셉트 없이", 10.7, "올려서 그래요", 3], [13.4, 15.81, "콘셉트 하나로", 14.87, "크리에이티브가", 9], [15.81, 17.2, "계속 나오게", 16.44, "해줘요", 9]];
+const r = el.cloneNode(false); r.removeAttribute('data-cap'); r.removeAttribute('data-cap-m'); r.setAttribute('data-capr', ''); el.after(r);
+const f = () => { const t = v.currentTime, m = sm.matches, c = (m ? L : D).find((c) => t >= c[0] && t < c[1]), a = c ? c[2] : '', b = c && !m && t >= c[3] ? c[4] : '', k = m + a + '|' + b; if (k !== last) { last = k; el.textContent = a; r.textContent = b; if (c) el.style.top = r.style.top = (m ? Ym[c[3]] : Yd[c[5]]) + '%'; } this._cap = requestAnimationFrame(f); };
 f();
 }).call({}, cap);
     (function (b) {
