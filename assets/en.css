@@ -4,4 +4,4 @@ body{word-break:normal;overflow-wrap:break-word}
 .enc{justify-content:center}
 .enc a{width:min(100%,320px)}
 @media(max-width:899px){.h18{font-size:min(8.6vw,36px)}}
-@media(max-width:899px){.l95{height:min(180vw,980px)}}
+@media(max-width:899px){#s6 ol[aria-label]{height:min(180vw,980px)}}
