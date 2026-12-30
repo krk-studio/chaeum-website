@@ -120,9 +120,9 @@ blob(e, x, y, R, 0.08, t, j * 2 + n, Math.atan2(vy, vx), 0.16);
 const k = sg(p, s0 + 0.018, s0 + 0.044), far = Math.hypot(Math.max(lx - b[0], b[0] + b[2] - lx), b[3]) * 1.12;
 rs[j].setAttribute('x', b[0]); rs[j].setAttribute('y', b[1]); rs[j].setAttribute('width', b[2]); rs[j].setAttribute('height', b[3]); rs[j].setAttribute('rx', m ? 16 : 28);
 blob(fs[j], lx, ly, far * k, 0.2 * (1 - 0.7 * k), t * 1.6, j * 2.4, 1.2, 0.12 * (1 - k)); fs[j].style.opacity = fade;
-cards[j].firstElementChild.style.color = mix([255, 255, 255], [58, 49, 46], sg(k, 0.12, 0.4) * fade);
+
 });
-g.setAttribute('filter', p > 0.22 && p < 0.985 ? 'url(#goo3)' : 'none');
+g.setAttribute('filter', 'url(#goo3)');
 };
 // 공개 사이트: 물방울이 스크롤을 따라 움직인다. 내려간 만큼만 진행하고, 올리면 되돌아간다
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, o = { on: false, t: 0, last: 0, p: null };
@@ -214,7 +214,7 @@ const iv = setInterval(tick, 1000); tick(); first = false;
 })();
 // 유리 말풍선: 이음새가 보이지 않게 실제 크기에 맞춘 한 장으로 그린다
 (() => {
-  const L = document.querySelectorAll('.l124,.l267,.l280,.l456'); let n = 0;
+  const L = document.querySelectorAll('.l124,.l267,.l280'); let n = 0;
   const stops = (a, b) => `<stop offset="0" stop-color="#fff" stop-opacity="${a}"/><stop offset=".42" stop-color="#fff" stop-opacity="${b}"/><stop offset="1" stop-color="#fff" stop-opacity="${b}"/>`;
   L.forEach((el) => {
     const id = 'gl' + n++; let key = '';
