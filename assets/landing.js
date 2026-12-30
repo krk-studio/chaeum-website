@@ -86,7 +86,7 @@ const L = m ? [[-104, 128, 50], [-47, 126, 39], [14, 116, 47], [74, 142, 41], [1
 const C = m ? 66 : 112, sway = 0.07 * Math.sin(t * 0.45);
 const back = sg(p, 0.9, 1), core = sg(p, 0.3, 0.4) * (1 - sg(p, 0.89, 0.95)), pulse = 1 + 0.03 * Math.sin(t * 1.3);
 for (let i = 1; i <= n; i++) {
-const k = i - 1, a = L[k][0] * Math.PI / 180 + sway + 0.06 * Math.sin(t * 0.6 + k * 1.9), R = L[k][2] * (1 + 0.05 * Math.sin(t * 1.1 + k * 2.6)), into = sg(p, 0.24 + k * 0.012, 0.36 + k * 0.012), out = sg(p, 0.47 + k * 0.012, 0.6 + k * 0.012);
+const k = i - 1, a = L[k][0] * Math.PI / 180 + sway + 0.06 * Math.sin(t * 0.6 + k * 1.9), R = L[k][2] * (1 + 0.05 * Math.sin(t * 1.1 + k * 2.6)), into = sg(p, 0.24 + k * 0.012, 0.36 + k * 0.012), out = sg(p, 0.43 + k * 0.012, 0.535 + k * 0.012);
 const fx = Math.sin(t * 0.8 + k * 2.1) * (m ? 5 : 13), fy = Math.cos(t * 0.7 + k * 1.7) * (m ? 6 : 13);
 const br = L[k][1] * (1 + 0.06 * Math.sin(t * (0.8 + k * 0.07) + k * 2.2)), sx = S[k][0] + fx, sy = S[k][1] + fy;
 let x = sx * (1 - into) + Math.cos(a) * br * out, y = sy * (1 - into) + Math.sin(a) * br * out, r = S[k][2] * (1 - into) + R * (0.6 + 0.4 * out) * into, c = into;
@@ -101,7 +101,7 @@ ls[i].style.transform = 'translate(' + (X + x) + 'px,' + (Y + y) + 'px) translat
 blob(cs[0], X, Y, C * core * pulse, 0.12, t, 4.2, 0.2 * Math.sin(t * 0.3), 0.06);
 ls[0].style.transform = 'translate(' + X + 'px,' + Y + 'px) translate(-50%,-50%)'; ls[0].style.opacity = sg(core, 0.6, 1);
 ring.style.opacity = core;
-const oy = list.offsetTop - el.offsetTop, ox = list.offsetLeft - el.offsetLeft, box = cards.map((c) => [ox + c.offsetLeft, oy + c.offsetTop, c.offsetWidth, c.offsetHeight]), fade = 1 - sg(p, 0.89, 0.93), z = pos[m ? 3 : 5];
+const er = el.getBoundingClientRect(), lr = list.getBoundingClientRect(), zk = er.width / W || 1, oy = (lr.top - er.top) / zk, ox = (lr.left - er.left) / zk, box = cards.map((c) => [ox + c.offsetLeft, oy + c.offsetTop, c.offsetWidth, c.offsetHeight]), fade = 1 - sg(p, 0.89, 0.93), z = pos[m ? 3 : 5];
 box.forEach((b, j) => {
 const q0 = box[j - 1], s0 = 0.6 + j * 0.073, tm = (v) => Math.min(1, Math.max(0, (p - s0 - v) / 0.037)), lx = b[0] + b[2] * (j === 0 ? 0.5 : m ? (j === 1 ? 0.72 : 0.28) : 0.26), ly = b[1] + 34;
 const from = j === 0 ? [z[0], z[1]] : m ? [lx, q0[1] + q0[3] - 26] : [q0[0] + q0[2] * 0.8, q0[1] + 30], lift = j === 0 || m ? 0 : 92;
@@ -120,7 +120,20 @@ g.setAttribute('filter', p > 0.22 && p < 0.985 ? 'url(#goo3)' : 'none');
 };
 // 공개 사이트: 물방울이 스크롤을 따라 움직인다. 내려간 만큼만 진행하고, 올리면 되돌아간다
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, o = { on: false, t: 0, last: 0, p: null };
+// 컴퓨터: 타이틀과 그림을 한 화면에 붙잡아 두고, 스크롤한 만큼 효과가 끝까지 진행된 뒤 놓아준다
+const pc = matchMedia('(min-width: 900px)'), box = document.createElement('div'), pin = document.createElement('div'), sec = el.parentElement;
+let S = 0, D = 0;
+if (!still) { sec.insertBefore(box, sec.firstChild); box.append(pin); while (box.nextSibling && !pin.contains(el)) pin.append(box.nextSibling); pin.style.display = 'flow-root'; }
+const fit = () => {
+if (still) return; if (!pc.matches) { D = 0; box.style.height = pin.style.position = pin.style.top = ''; return; }
+const V = innerHeight, k = pin.getBoundingClientRect().width / pin.offsetWidth || 1, h = pin.getBoundingClientRect().height; S = 72 + Math.max(0, (V - 72 - h) / 2); D = h > V ? 0 : V;
+pin.style.position = 'sticky'; pin.style.top = S / k + 'px'; box.style.height = (h + D) / k + 'px';
+};
+fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+const held = (q) => { const s = S - box.getBoundingClientRect().top, Q = q.map((a) => [a[0] < 0 ? a[0] * innerHeight : a[0] * D, a[1]]); if (s <= Q[0][0]) return Q[0][1]; for (let i = 1; i < Q.length; i++) if (s < Q[i][0]) { const a = Q[i - 1], b = Q[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); } return Q[Q.length - 1][1]; };
 const aim = () => {
+// 도형이 다 만들어진 뒤에 카드가 올라오고, 그때 물방울이 떨어진다
+if (D) { const a = held([[-0.3, 0], [0, 0.1], [0.45, 0.43], [0.86, 0.6]]); if (a < 0.6) return a; const V = innerHeight, y = 1 - cards[0].getBoundingClientRect().top / V, Q = [[0.1, 0.6], [0.34, 0.673], [0.45, 0.746], [0.57, 0.831]]; if (y <= 0.1) return 0.6; for (let i = 1; i < 4; i++) if (y < Q[i][0]) { const u = Q[i - 1], b = Q[i]; return u[1] + (b[1] - u[1]) * (y - u[0]) / (b[0] - u[0]); } return 0.831; }
 const V = innerHeight, m = el.clientWidth < 900, f = el.getBoundingClientRect(), k = f.width / el.clientWidth, top = (e) => e.getBoundingClientRect().top - f.top, Q = [[-0.85 * V, 0], [Number(m ? el.dataset.ym : el.dataset.y) * k - 0.5 * V, 0.6]];
 cards.forEach((c, j) => { const y = top(c), s = m ? y - 0.72 * V : y - 0.66 * V + j * 0.1 * V, e = m ? y - 0.42 * V : s + 0.1 * V; Q.push([s, 0.6 + j * 0.073], [e, 0.6 + j * 0.073 + (j < 2 ? 0.073 : 0.085)]); });
 for (let i = 1; i < Q.length; i++) Q[i][0] = Math.max(Q[i][0], Q[i - 1][0] + 1);
@@ -129,7 +142,7 @@ const y = -f.top; if (y <= Q[0][0]) return 0; for (let i = 1; i < Q.length; i++)
 el.__draw = draw; el.__aim = aim;
 if (still) { const once = () => draw(0.87, 0); once(); addEventListener('resize', once); return; }
 const tick = (n) => { if (!o.on) return; const d = o.last ? Math.min(0.05, (n - o.last) / 1000) : 0; o.last = n; o.t += d; const g = aim(); o.p = o.p === null ? g : o.p + (g - o.p) * (1 - Math.exp(-d * 9)); el.__p = o.p; draw(o.p, o.t); requestAnimationFrame(tick); };
-new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v === o.on) return; o.on = v; o.last = 0; if (v) requestAnimationFrame(tick); }).observe(el.parentElement);
+new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v === o.on) return; o.on = v; o.last = 0; if (v) requestAnimationFrame(tick); }).observe(sec);
 draw(0, 0);
 };
   const gal = function (el) {
