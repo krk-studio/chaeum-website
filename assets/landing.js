@@ -208,7 +208,7 @@ const iv = setInterval(tick, 1000); tick(); first = false;
       const r = await fetch('https://hook.us2.make.com/9wb2ur4hgefz9d4jti9sog7157kaown9', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'chaeum.cloud/creative-kit', kind: '문의', submittedAt: new Date().toISOString(), name: '출시 알림', email, message: 'Creative Kit 출시 알림 신청', summary: '*Creative Kit 출시 알림 신청* ' + safe, text: '*Creative Kit 출시 알림 신청*\n• 이메일: ' + safe }) });
       if (!r.ok) throw 0;
       nf.reset(); s.textContent = '신청됐어요. 출시하면 가장 먼저 알려 드릴게요.';
-    } catch (_) { s.textContent = '보내지 못했어요. 다시 누르거나 hanna@chaeum.cloud로 보내 주세요.'; }
+    } catch (_) { s.textContent = '보내지 못했어요. 다시 누르거나 marketing@chaeum.cloud로 보내 주세요.'; }
     b.disabled = false;
   });
 })();

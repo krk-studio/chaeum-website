@@ -138,7 +138,7 @@ draw(0.1, 0);
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
         if (!r.ok) throw 0;
         cf.reset(); say("Thank you. We’ll reply to your email.");
-      } catch (_) { say("It didn’t send. Please try again or email hanna@chaeum.cloud."); }
+      } catch (_) { say("It didn’t send. Please try again or email marketing@chaeum.cloud."); }
       sub.disabled = false;
     });
     const about = { 'diagnosis-30': "I’d like to book the 30-minute Brand Diagnosis.", 'diagnosis-60': "I’d like to book the 1-hour Brand Diagnosis.", consulting: "I’d like to ask about Brand Consulting.", kit: "I’d like to ask about Creative Kit.", session: "I’d like to ask about Brand Diagnosis." }[new URLSearchParams(location.search).get('about')];

@@ -138,7 +138,7 @@ draw(0.1, 0);
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
         if (!r.ok) throw 0;
         cf.reset(); say('문의를 받았습니다. 적어 주신 이메일로 답장드리겠습니다.');
-      } catch (_) { say('보내지 못했습니다. 다시 누르거나 hanna@chaeum.cloud로 보내 주세요.'); }
+      } catch (_) { say('보내지 못했습니다. 다시 누르거나 marketing@chaeum.cloud로 보내 주세요.'); }
       sub.disabled = false;
     });
     const about = { 'diagnosis-30': '브랜드 진단 30분을 신청합니다.', 'diagnosis-60': '브랜드 진단 1시간을 신청합니다.', consulting: '전략 컨설팅을 문의합니다.' }[new URLSearchParams(location.search).get('about')];
