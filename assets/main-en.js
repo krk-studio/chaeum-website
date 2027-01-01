@@ -15,7 +15,7 @@
   const v = $('#s1 video');
   if (v) {
     const load = () => {
-      const k = small.matches ? 'm' : 'd';
+      const k = (small.matches ? 'm' : 'd') + (v.dataset.v || '');
       v.poster = '/img/home/p' + k + '.jpg'; v.src = '/img/home/v' + k + '.mp4'; v.muted = true;
       if (calm.matches) { v.autoplay = false; v.pause(); } else { const r = v.play(); if (r) r.catch(() => {}); }
     };
@@ -38,7 +38,7 @@ if (!b) return;
 const s = b.closest('section'), v = s.querySelector('video'), q = (n) => b.querySelector('[data-s' + n + ']'); let p = 0;
 const set = (on) => { v.muted = !on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); q('on').style.display = on ? 'inline-flex' : 'none'; q('off').style.display = on ? 'none' : 'inline-flex'; };
 const click = () => { if (v.muted) { p = 0; v.currentTime = 0; set(true); const r = v.play(); if (r) r.catch(() => { set(false); v.play().catch(() => {}); }); } else set(false); };
-const tick = () => { if (!v.muted && v.currentTime < p - 5) set(false); p = v.currentTime; };
+const tick = () => { if (!v.muted && !('keep' in v.dataset) && v.currentTime < p - 5) set(false); p = v.currentTime; };
 const io = new IntersectionObserver((e) => { if (!e[0].isIntersecting && !v.muted) set(false); }, { threshold: 0.2 });
 b.addEventListener('click', click); v.addEventListener('timeupdate', tick); io.observe(s);
 this._snd = () => { b.removeEventListener('click', click); v.removeEventListener('timeupdate', tick); io.disconnect(); };
