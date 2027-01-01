@@ -304,6 +304,356 @@
       "permanent": false
     },
     {
+      "source": "/academy",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy",
+      "permanent": false
+    },
+    {
+      "source": "/academy",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy",
+      "permanent": false
+    },
+    {
+      "source": "/academy/articles",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy/articles",
+      "permanent": false
+    },
+    {
+      "source": "/academy/articles",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy/articles",
+      "permanent": false
+    },
+    {
+      "source": "/academy/series/strategy",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy/series/strategy",
+      "permanent": false
+    },
+    {
+      "source": "/academy/series/strategy",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy/series/strategy",
+      "permanent": false
+    },
+    {
+      "source": "/academy/series/creative",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy/series/creative",
+      "permanent": false
+    },
+    {
+      "source": "/academy/series/creative",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy/series/creative",
+      "permanent": false
+    },
+    {
+      "source": "/academy/strategy-basics",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy/strategy-basics",
+      "permanent": false
+    },
+    {
+      "source": "/academy/strategy-basics",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy/strategy-basics",
+      "permanent": false
+    },
+    {
+      "source": "/academy/creative-basics",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy/creative-basics",
+      "permanent": false
+    },
+    {
+      "source": "/academy/creative-basics",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy/creative-basics",
+      "permanent": false
+    },
+    {
+      "source": "/academy/check",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/academy/check",
+      "permanent": false
+    },
+    {
+      "source": "/academy/check",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": ".*[a-zA-Z][a-zA-Z].*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "KR"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[kK][oO].*"
+        },
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "ko"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([bB]ot|[cC]rawl|[sS]pider|facebookexternalhit|Yeti|Daum|kakaotalk-scrap|Lighthouse).*"
+        }
+      ],
+      "destination": "/en/academy/check",
+      "permanent": false
+    },
+    {
       "source": "/academy/foundation/:path*",
       "destination": "/academy",
       "permanent": false

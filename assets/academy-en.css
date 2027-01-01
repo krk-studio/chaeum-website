@@ -1,0 +1,10 @@
+/* 영문 아카데미: 낱말 중간에서 끊지 않고, 한글용 좁은 자간을 푼다 */
+body{word-break:normal!important;overflow-wrap:break-word;letter-spacing:0!important}
+:is(.hero,section,.write,.area) :is(p,li,label,legend,small,em,span,a,input,button,h3),.ah p,.atx span,.sx,.cl b,.st em,.si p,.si li,.si h3,.sq p,.slt p,.slt small{letter-spacing:-.005em!important;word-break:normal!important}
+:is(.hero,section) :is(h1,h2),.slt h2,.atx strong,.st strong,.sq strong{letter-spacing:-.025em!important;word-break:normal!important}
+.ah h1{letter-spacing:-.075em!important}.lb{letter-spacing:.18em!important}
+.pic text{font-size:23px!important}
+.sx{-webkit-line-clamp:3!important}
+@media(max-width:899px){.ah em{font-size:13px!important;margin-left:6px!important}}
+input::placeholder{text-overflow:ellipsis}input:placeholder-shown{text-overflow:ellipsis}
+@media(min-width:700px){.steps.w li{grid-template-columns:44px 150px minmax(0,1fr)!important}}
